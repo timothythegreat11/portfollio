@@ -5,293 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timothy's Home Page</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --neon-cyan: #00f5d4;
-      --neon-blue: #38bdf8;
-      --neon-violet: #8b5cf6;
-      --obsidian: #050814;
-      --ice: #f0f9ff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at 50% 0%, #0d1936 0%, #060b19 58%, #03050c 100%);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ice);
-      overflow-x: hidden;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #090d16 0%, #111827 50%, #090d16 100%);
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
     }
-
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .card {
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(14px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .glass-panel {
-      background: linear-gradient(145deg, rgba(14, 24, 48, 0.82) 0%, rgba(7, 13, 28, 0.72) 100%);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow:
-        0 14px 36px -10px rgba(0, 0, 0, 0.65),
-        0 0 22px -6px rgba(0, 245, 212, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .site-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(0, 245, 212, 0.6);
-      box-shadow:
-        0 24px 48px -12px rgba(0, 0, 0, 0.8),
-        0 0 30px -4px rgba(0, 245, 212, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .grid-bg {
-      background-size: 48px 48px;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.25);
     }
   </style>
 </head>
-<body class="grid-bg flex flex-col justify-between min-h-screen p-4 sm:p-6 md:p-8">
+<body class="flex flex-col justify-between p-6 sm:p-10">
 
-  <!-- Top Navigation Bar -->
-  <header class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 z-10">
-    <a href="index.html" class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 no-underline">
-      <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg text-slate-950 shadow-lg"
-           style="background: linear-gradient(135deg, #00f5d4 0%, #38bdf8 55%, #8b5cf6 100%); box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);">
+  <!-- Top Header -->
+  <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
+    <div class="flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-xl bg-sky-500 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-sky-500/30">
         T
       </div>
       <div>
-        <div class="flex items-center gap-2">
-          <span class="text-lg sm:text-xl font-black tracking-tight text-white leading-none">Timothy's Home Page</span>
-        </div>
-        <p class="text-[11px] font-medium text-sky-200/70 hidden sm:block mt-0.5">
-          Personal Web Directory &amp; Projects
-        </p>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Timothy's Home Page</h1>
+        <p class="text-xs text-slate-400">Personal Website Hub</p>
       </div>
-    </a>
+    </div>
 
-    <!-- Quick Site Navigation -->
-    <nav class="glass-panel rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
-      <a href="sim1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#38bdf8] transition no-underline">
-        Site 1 (sim1)
-      </a>
-      <a href="sim2.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#c084fc] transition no-underline">
-        Site 2 (sim2)
-      </a>
-      <a href="game1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#00f5d4] transition no-underline">
-        Site 3 (game1)
-      </a>
+    <nav class="flex items-center gap-2 text-sm font-bold">
+      <a href="sim1.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 1</a>
+      <a href="sim2.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 2</a>
+      <a href="game1.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 3</a>
     </nav>
   </header>
 
-  <!-- Main Content -->
-  <main class="w-full max-w-6xl mx-auto my-8 sm:my-10 flex flex-col gap-8">
+  <!-- Main Directory -->
+  <main class="w-full max-w-5xl mx-auto my-10">
+    <div class="mb-8">
+      <span class="mono text-xs uppercase tracking-widest text-sky-400 font-bold">Welcome to Timothy's Home Page</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">My Sites</h2>
+      <p class="text-slate-400 mt-2 text-sm sm:text-base">Select any site below to open it.</p>
+    </div>
 
-    <!-- Hero Welcome Header -->
-    <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);"></div>
-      <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);"></div>
+    <!-- 3 Sites Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-      <div class="relative z-10 max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-400/35 mb-4">
-          <span class="w-2 h-2 rounded-full bg-[#00f5d4]"></span>
-          <span class="text-[11px] font-mono-num font-bold uppercase tracking-widest text-sky-200">
-            3 Sites Available
-          </span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-          Timothy's Home Page
-        </h1>
-
-        <p class="text-sm sm:text-base text-sky-100/80 mt-3 leading-relaxed max-w-2xl">
-          Welcome! Choose any of my three sites below to open them full-screen, or switch between them directly inside the live site viewer at the bottom of the page.
-        </p>
-      </div>
-    </section>
-
-    <!-- All 3 Sites Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-      <!-- Site 1: sim1.html -->
-      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
+      <!-- Site 1 -->
+      <a href="sim1.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-slate-950"
-                 style="background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);">
-              01
-            </div>
-            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#38bdf8]/40 text-[#38bdf8]">
-              sim1.html
-            </span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30">SITE 01</span>
+            <span class="mono text-xs text-slate-400">sim1.html</span>
           </div>
-
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#38bdf8]">
-            Website 01
-          </span>
-          <h2 class="text-2xl font-black text-white mt-1">Site 1 — Sim 1</h2>
-          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Interactive simulation site 1. Open in a full browser window or load it directly in the embedded viewer below.
+          <h3 class="text-2xl font-bold text-white group-hover:text-sky-400 transition">Site 1</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Open Simulation Site 1 in your browser.
           </p>
         </div>
-
-        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
-          <a href="sim1.html"
-             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110"
-             style="background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #2563eb 100%); box-shadow: 0 4px 0 #1e3a8a;">
-            Visit Site 1
-          </a>
-          <button type="button" onclick="loadSite('sim1.html', 'Site 1 — sim1.html')"
-                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#38bdf8] hover:border-[#38bdf8]/50 transition cursor-pointer">
-            Preview
-          </button>
+        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-sky-400">
+          <span>Open Site 1</span>
+          <span>→</span>
         </div>
-      </article>
+      </a>
 
-      <!-- Site 2: sim2.html -->
-      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
+      <!-- Site 2 -->
+      <a href="sim2.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-white"
-                 style="background: linear-gradient(135deg, #a855f7 0%, #4338ca 100%); box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);">
-              02
-            </div>
-            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#a855f7]/45 text-[#c084fc]">
-              sim2.html
-            </span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-400 border border-purple-500/30">SITE 02</span>
+            <span class="mono text-xs text-slate-400">sim2.html</span>
           </div>
-
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#c084fc]">
-            Website 02
-          </span>
-          <h2 class="text-2xl font-black text-white mt-1">Site 2 — Sim 2</h2>
-          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Interactive simulation site 2. Launch the full page or test it right inside the site viewer below.
+          <h3 class="text-2xl font-bold text-white group-hover:text-purple-400 transition">Site 2</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Open Simulation Site 2 in your browser.
           </p>
         </div>
-
-        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
-          <a href="sim2.html"
-             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline transition hover:brightness-110"
-             style="background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #581c87 100%); box-shadow: 0 4px 0 #3b0764;">
-            Visit Site 2
-          </a>
-          <button type="button" onclick="loadSite('sim2.html', 'Site 2 — sim2.html')"
-                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#c084fc] hover:border-[#a855f7]/50 transition cursor-pointer">
-            Preview
-          </button>
+        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-purple-400">
+          <span>Open Site 2</span>
+          <span>→</span>
         </div>
-      </article>
+      </a>
 
-      <!-- Site 3: game1.html -->
-      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
+      <!-- Site 3 -->
+      <a href="game1.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-slate-950"
-                 style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 20px rgba(0, 245, 212, 0.35);">
-              03
-            </div>
-            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#00f5d4]/40 text-[#00f5d4]">
-              game1.html
-            </span>
+          <div class="flex items-center justify-between mb-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SITE 03</span>
+            <span class="mono text-xs text-slate-400">game1.html</span>
           </div>
-
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#00f5d4]">
-            Website 03
-          </span>
-          <h2 class="text-2xl font-black text-white mt-1">Site 3 — Game 1 (enzo)</h2>
-          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Kinetic glass side-scroller game. Drop ruby spheres into moving vessels, hit Plasma Rings, and build combo multipliers.
+          <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition">Site 3</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Open Game Site 3 in your browser.
           </p>
         </div>
-
-        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
-          <a href="game1.html"
-             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110"
-             style="background: linear-gradient(180deg, #22f3ff 0%, #00d2ff 48%, #2563eb 100%); box-shadow: 0 4px 0 #173a8a;">
-            Visit Site 3
-          </a>
-          <button type="button" onclick="loadSite('game1.html', 'Site 3 — game1.html (enzo)')"
-                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 transition cursor-pointer">
-            Preview
-          </button>
+        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-emerald-400">
+          <span>Open Site 3</span>
+          <span>→</span>
         </div>
-      </article>
+      </a>
 
-    </section>
-
-    <!-- Embedded Live Site Viewer -->
-    <section id="viewerSection" class="glass-panel rounded-3xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span>
-          <span id="viewerTitle" class="text-xs sm:text-sm font-extrabold tracking-wide text-white">
-            Site Viewer • Site 1 — sim1.html
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="loadSite('sim1.html', 'Site 1 — sim1.html')"
-                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#38bdf8] hover:bg-sky-950 transition cursor-pointer">
-            Site 1
-          </button>
-          <button type="button" onclick="loadSite('sim2.html', 'Site 2 — sim2.html')"
-                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#c084fc] hover:bg-sky-950 transition cursor-pointer">
-            Site 2
-          </button>
-          <button type="button" onclick="loadSite('game1.html', 'Site 3 — game1.html (enzo)')"
-                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#00f5d4] hover:bg-sky-950 transition cursor-pointer">
-            Site 3
-          </button>
-          <a id="viewerExternalLink" href="sim1.html"
-             class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/45 text-xs font-bold text-sky-200 hover:bg-sky-500/25 transition no-underline">
-            Open Full Page ↗
-          </a>
-        </div>
-      </div>
-
-      <div class="w-full h-[520px] sm:h-[600px] rounded-2xl overflow-hidden border border-sky-400/30 bg-[#040814]">
-        <iframe id="siteFrame" src="sim1.html" title="Timothy's Site Preview"
-                class="w-full h-full border-0 block"></iframe>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <!-- Footer -->
-  <footer class="w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-300/60 font-mono-num">
-    <span>Timothy's Home Page</span>
-    <span>Sites: sim1.html • sim2.html • game1.html</span>
+  <footer class="w-full max-w-5xl mx-auto border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 mono">
+    <span>© Timothy's Home Page</span>
+    <span>sim1.html • sim2.html • game1.html</span>
   </footer>
 
-  <script>
-    function loadSite(file, label) {
-      const frame = document.getElementById('siteFrame');
-      const title = document.getElementById('viewerTitle');
-      const extLink = document.getElementById('viewerExternalLink');
-      const section = document.getElementById('viewerSection');
-
-      frame.src = file;
-      title.textContent = 'Site Viewer • ' + label;
-      extLink.href = file;
-      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  </script>
 </body>
 </html>
