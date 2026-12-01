@@ -3,638 +3,347 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Timothy's Hub | TechBoston</title>
+  <title>enzo — Kinetic Gallery & Simulation Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #07070b;
-      --card-bg: rgba(20, 20, 30, 0.72);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text-main: #f4f4f8;
-      --text-muted: #9ca3af;
-      
-      /* Disco Neon Palette */
-      --disco-pink: #ff2a85;
-      --disco-cyan: #00f0ff;
-      --disco-purple: #9d4edd;
-      --disco-yellow: #ffe600;
+      --neon-cyan: #00f5d4;
+      --neon-blue: #38bdf8;
+      --neon-violet: #8b5cf6;
+      --neon-red: #ff2a55;
+      --obsidian: #050814;
+      --ice: #f0f9ff;
     }
 
     * {
       box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #0d1936 0%, #060b19 58%, #03050c 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ice);
       overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark obsidian architectural glass panels */
+    .luxury-glass {
+      background: linear-gradient(145deg, rgba(14, 24, 48, 0.82) 0%, rgba(7, 13, 28, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow:
+        0 14px 36px -10px rgba(0, 0, 0, 0.65),
+        0 0 22px -6px rgba(0, 245, 212, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 245, 212, 0.65);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.8),
+        0 0 32px -4px rgba(0, 245, 212, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .cta-cyan {
       position: relative;
+      background: linear-gradient(180deg, #22f3ff 0%, #00d2ff 48%, #2563eb 100%);
+      border: 1px solid #7dd3fc;
+      color: #03111f;
+      box-shadow:
+        0 5px 0 #173a8a,
+        0 14px 28px -4px rgba(0, 245, 212, 0.42),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
     }
 
-    /* Ambient Disco Glow Background */
-    .disco-glow {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
+    .cta-cyan:hover {
+      filter: brightness(1.08);
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.25;
-      animation: float 14s ease-in-out infinite alternate;
+    .cta-cyan:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 1px 0 #173a8a,
+        0 6px 14px -2px rgba(0, 245, 212, 0.35);
     }
 
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: var(--disco-pink);
-      top: -100px;
-      left: -80px;
+    .grid-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
     }
 
-    .orb-2 {
-      width: 480px;
-      height: 480px;
-      background: var(--disco-cyan);
-      bottom: -120px;
-      right: -80px;
-      animation-delay: -5s;
+    @keyframes levitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
-    .orb-3 {
-      width: 320px;
-      height: 320px;
-      background: var(--disco-purple);
-      top: 40%;
-      left: 45%;
-      animation-delay: -9s;
-    }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -30px) scale(1.12); }
-    }
-
-    /* Layout Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 5rem;
-    }
-
-    /* Header Section */
-    header {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      width: fit-content;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      color: var(--disco-cyan);
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--disco-pink);
-      box-shadow: 0 0 8px var(--disco-pink);
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    .disco-text {
-      background: linear-gradient(90deg, var(--disco-cyan), var(--disco-pink), var(--disco-yellow), var(--disco-cyan));
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: shimmer 6s linear infinite;
-    }
-
-    @keyframes shimmer {
-      to { background-position: 250% center; }
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      line-height: 1.5;
-    }
-
-    /* Controls Bar */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .search-box {
-      flex: 1 1 260px;
-      max-width: 380px;
-      position: relative;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--disco-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
-    }
-
-    .btn-add {
-      padding: 0.75rem 1.3rem;
-      border-radius: 12px;
-      border: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      color: #07070b;
-      background: linear-gradient(135deg, var(--disco-cyan), var(--disco-pink));
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-add:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 42, 133, 0.4);
-    }
-
-    /* Sites Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.4rem;
-      border-radius: 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--disco-pink);
-      box-shadow: 0 10px 30px -10px rgba(255, 42, 133, 0.35),
-                  0 0 15px rgba(0, 240, 255, 0.15);
-    }
-
-    .card:nth-child(even):hover {
-      border-color: var(--disco-cyan);
-      box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.35),
-                  0 0 15px rgba(157, 78, 221, 0.2);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 1.3rem;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      background: rgba(157, 78, 221, 0.18);
-      color: #d8b4fe;
-      letter-spacing: 0.04em;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
-      font-weight: 600;
-    }
-
-    .card p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin-bottom: 1rem;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--disco-cyan);
-      font-weight: 500;
-    }
-
-    .delete-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.8rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .delete-btn:hover {
-      color: var(--disco-pink);
-      background: rgba(255, 42, 133, 0.1);
-    }
-
-    /* Placeholder Card for Future Sites */
-    .card-placeholder {
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.015);
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 175px;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .card-placeholder:hover {
-      border-color: var(--disco-yellow);
-      color: var(--disco-yellow);
-      box-shadow: 0 0 20px rgba(255, 230, 0, 0.15);
-    }
-
-    /* Modal Styling */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      place-items: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: #111119;
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 18px;
-      padding: 1.75rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-    }
-
-    .modal h2 {
-      margin-bottom: 1.2rem;
-      font-size: 1.35rem;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 0.65rem 0.85rem;
-      border-radius: 10px;
-      background: #191924;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 1.4rem;
-    }
-
-    .btn-cancel {
-      padding: 0.65rem 1.1rem;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    footer {
-      margin-top: 4rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .animate-levitate {
+      animation: levitate 3.6s ease-in-out infinite;
     }
   </style>
 </head>
-<body>
+<body class="grid-bg flex flex-col justify-between min-h-screen p-4 sm:p-6 md:p-8">
 
-  <!-- Ambient Disco Lights -->
-  <div class="disco-glow">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <div class="container">
-    <header>
-      <div class="badge">
-        <span class="badge-dot"></span>
-        TechBoston Academy
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 z-10">
+    <a href="index.html" class="luxury-glass rounded-2xl px-4 py-2.5 flex items-center gap-3 no-underline">
+      <div class="relative w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
+           style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 18px rgba(0, 245, 212, 0.4);">
+        <div class="w-6 h-6 rounded-lg border border-white/85 bg-slate-950/35 flex items-end justify-center p-0.5">
+          <span class="w-3.5 h-3.5 rounded-full"
+                style="background: radial-gradient(circle at 32% 28%, #ff9eb5, #ff2a55 62%, #990024); box-shadow: 0 0 8px #ff2a55;"></span>
+        </div>
       </div>
-      <h1>Timothy's <span class="disco-text">Digital Hub</span></h1>
-      <p class="subtitle">
-        My personal launchpad for school resources, coding projects, and favorite sites around the web.
-      </p>
-    </header>
-
-    <div class="controls">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search saved sites..." />
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">enzo</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border"
+                style="background: rgba(0, 245, 212, 0.14); border-color: rgba(0, 245, 212, 0.42); color: #00f5d4;">
+            Portal Hub
+          </span>
+        </div>
+        <p class="text-[11px] font-medium text-sky-200/70 hidden sm:block mt-0.5">
+          Interactive Arcade & Simulation Suite
+        </p>
       </div>
-      <button class="btn-add" id="openModalBtn">+ Add New Site</button>
-    </div>
+    </a>
 
-    <!-- SITES GRID -->
-    <main class="grid" id="sitesGrid">
-      <!-- 
-        HARDCODED STARTER SITES
-        You can copy & paste any <a class="card"> block below to permanently add more links!
-      -->
-      <a href="https://www.bostonpublicschools.org/techboston" target="_blank" rel="noopener" class="card" data-static="true">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">🎓</div>
-            <span class="tag">School</span>
-          </div>
-          <h3>TechBoston Academy</h3>
-          <p>Official school portal, announcements, and academic calendar.</p>
-        </div>
-        <div class="card-footer">
-          <span>Visit Site →</span>
-        </div>
+    <!-- Quick Jump Links -->
+    <nav class="luxury-glass rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+      <a href="game1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#00f5d4] transition">
+        01 • Game
       </a>
-
-      <a href="https://classroom.google.com" target="_blank" rel="noopener" class="card" data-static="true">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📚</div>
-            <span class="tag">Classes</span>
-          </div>
-          <h3>Google Classroom</h3>
-          <p>Assignments, class updates, and coursework submissions.</p>
-        </div>
-        <div class="card-footer">
-          <span>Visit Site →</span>
-        </div>
+      <a href="sim1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#38bdf8] transition">
+        02 • Sim 1
       </a>
-
-      <a href="https://github.com" target="_blank" rel="noopener" class="card" data-static="true">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">💻</div>
-            <span class="tag">Code</span>
-          </div>
-          <h3>GitHub</h3>
-          <p>Code repositories, web projects, and version control.</p>
-        </div>
-        <div class="card-footer">
-          <span>Visit Site →</span>
-        </div>
+      <a href="sim2.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#a855f7] transition">
+        03 • Sim 2
       </a>
+    </nav>
+  </header>
 
-      <!-- Slot card to quickly trigger adding a new link -->
-      <div class="card card-placeholder" id="placeholderCard">
-        <div style="font-size: 1.8rem; margin-bottom: 0.4rem;">+</div>
-        <strong>Add Another Site</strong>
-        <span style="font-size: 0.8rem; margin-top: 0.25rem;">Click to save a link slot</span>
+  <!-- Main Landing Section -->
+  <main class="w-full max-w-6xl mx-auto my-8 sm:my-12 flex flex-col gap-10">
+
+    <!-- Hero Banner -->
+    <section class="luxury-glass rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none"
+           style="background: radial-gradient(circle, rgba(0, 245, 212, 0.22), transparent 70%);"></div>
+      <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full pointer-events-none"
+           style="background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);"></div>
+
+      <div class="relative z-10 max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-[#00f5d4]/40 mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#00f5d4] animate-ping"></span>
+          <span class="text-[11px] font-mono-num font-bold uppercase tracking-widest text-[#00f5d4]">
+            3 Interactive Modules Online
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08]">
+          Kinetic Arcade &amp; <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #00f5d4, #38bdf8, #a855f7);">Simulation Gallery</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-sky-100/80 mt-4 leading-relaxed max-w-2xl">
+          Launch the flagship side-scroller <strong class="text-white">enzo</strong> or explore interactive physics and systems simulations. Open any module full-screen or test them right inside the live preview dock below.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 mt-7">
+          <a href="game1.html" class="cta-cyan px-7 py-3.5 rounded-2xl font-black text-sm tracking-wider uppercase inline-flex items-center gap-2.5 no-underline">
+            <span>Launch Game 1</span>
+            <span>→</span>
+          </a>
+          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
+                  class="luxury-glass px-5 py-3.5 rounded-2xl font-bold text-sm text-sky-100 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 cursor-pointer">
+            Open Live Preview Dock
+          </button>
+        </div>
       </div>
-    </main>
+    </section>
 
-    <footer>
-      Built by Timothy • TechBoston • Powered by Disco Neon
-    </footer>
-  </div>
+    <!-- 3-Site Directory Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-  <!-- Add Site Modal -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h2>Add a New Site</h2>
-      <form id="addSiteForm">
-        <div class="form-group">
-          <label for="siteTitle">Site Name</label>
-          <input type="text" id="siteTitle" placeholder="e.g., My Portfolio" required />
+      <!-- Card 1: game1.html -->
+      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
+                 style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 22px rgba(0, 245, 212, 0.4);">
+              <div class="w-8 h-8 rounded-lg border-2 border-white/90 bg-slate-950/35 flex items-end justify-center p-1">
+                <span class="w-4 h-4 rounded-full"
+                      style="background: radial-gradient(circle at 32% 28%, #ff9eb5, #ff2a55 65%, #990024); box-shadow: 0 0 8px #ff2a55;"></span>
+              </div>
+            </div>
+            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#00f5d4]/40 text-[#00f5d4]">
+              game1.html
+            </span>
+          </div>
+
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#00f5d4]">
+            Kinetic Glass Side-Scroller
+          </span>
+          <h2 class="text-2xl font-black text-white mt-1">enzo</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Fire escalating volleys of neon ruby spheres into moving cryo-crystal vessels, thread Plasma Rings, and trigger 5x Hyperdrive combos.
+          </p>
         </div>
-        <div class="form-group">
-          <label for="siteUrl">URL</label>
-          <input type="url" id="siteUrl" placeholder="https://example.com" required />
+
+        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="game1.html"
+             class="cta-cyan flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center no-underline">
+            Play Fullscreen
+          </a>
+          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
+                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 transition cursor-pointer">
+            Preview
+          </button>
         </div>
-        <div class="form-group">
-          <label for="siteDesc">Short Description</label>
-          <input type="text" id="siteDesc" placeholder="What is this site for?" />
+      </article>
+
+      <!-- Card 2: sim1.html -->
+      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
+                 style="animation-delay: 0.4s; background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);">
+              <svg class="w-7 h-7 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </div>
+            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#38bdf8]/40 text-[#38bdf8]">
+              sim1.html
+            </span>
+          </div>
+
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#38bdf8]">
+            Interactive Environment
+          </span>
+          <h2 class="text-2xl font-black text-white mt-1">Simulation 01</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Real-time interactive simulation module. Launch full-screen for maximum viewport precision or inspect live in the embedded stage below.
+          </p>
         </div>
-        <div class="form-group">
-          <label for="siteTag">Category Tag</label>
-          <input type="text" id="siteTag" placeholder="e.g., Project, Music, Study" value="Link" />
+
+        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="sim1.html"
+             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110"
+             style="background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #2563eb 100%); box-shadow: 0 4px 0 #1e3a8a;">
+            Open Sim 1
+          </a>
+          <button type="button" onclick="loadPreview('sim1.html', 'Simulation 01 — Interactive Module')"
+                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#38bdf8] hover:border-[#38bdf8]/50 transition cursor-pointer">
+            Preview
+          </button>
         </div>
-        <div class="form-group">
-          <label for="siteIcon">Emoji Icon</label>
-          <input type="text" id="siteIcon" placeholder="🚀" value="🌐" maxlength="4" />
+      </article>
+
+      <!-- Card 3: sim2.html -->
+      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
+                 style="animation-delay: 0.8s; background: linear-gradient(135deg, #a855f7 0%, #4338ca 100%); box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </div>
+            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#a855f7]/45 text-[#c084fc]">
+              sim2.html
+            </span>
+          </div>
+
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#c084fc]">
+            Interactive Environment
+          </span>
+          <h2 class="text-2xl font-black text-white mt-1">Simulation 02</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Secondary interactive simulation lab. Jump straight into the dedicated page or test parameters directly in the live preview viewport.
+          </p>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="closeModalBtn">Cancel</button>
-          <button type="submit" class="btn-add">Save Site</button>
+
+        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="sim2.html"
+             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline transition hover:brightness-110"
+             style="background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #581c87 100%); box-shadow: 0 4px 0 #3b0764;">
+            Open Sim 2
+          </a>
+          <button type="button" onclick="loadPreview('sim2.html', 'Simulation 02 — Interactive Module')"
+                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#c084fc] hover:border-[#a855f7]/50 transition cursor-pointer">
+            Preview
+          </button>
         </div>
-      </form>
-    </div>
-  </div>
+      </article>
+
+    </section>
+
+    <!-- Interactive Live Viewport Dock -->
+    <section id="previewSection" class="luxury-glass rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00f5d4]"></span>
+          <span id="previewTitle" class="text-xs sm:text-sm font-extrabold tracking-wide text-white">
+            Live Stage • enzo — Kinetic Glass Side-Scroller
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#00f5d4] hover:bg-sky-950 transition cursor-pointer">
+            game1.html
+          </button>
+          <button type="button" onclick="loadPreview('sim1.html', 'Simulation 01 — Interactive Module')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#38bdf8] hover:bg-sky-950 transition cursor-pointer">
+            sim1.html
+          </button>
+          <button type="button" onclick="loadPreview('sim2.html', 'Simulation 02 — Interactive Module')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#c084fc] hover:bg-sky-950 transition cursor-pointer">
+            sim2.html
+          </button>
+          <a id="previewExternalLink" href="game1.html"
+             class="px-3 py-1.5 rounded-lg bg-[#00f5d4]/15 border border-[#00f5d4]/45 text-xs font-bold text-[#00f5d4] hover:bg-[#00f5d4]/25 transition no-underline">
+            Expand ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full h-[520px] sm:h-[600px] rounded-2xl overflow-hidden border border-sky-400/30 bg-[#040814]">
+        <iframe id="liveFrame" src="game1.html" title="Interactive Site Preview"
+                class="w-full h-full border-0 block"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-300/60 font-mono-num">
+    <span>enzo • Unified Project Landing Page</span>
+    <span>Files linked: game1.html • sim1.html • sim2.html</span>
+  </footer>
 
   <script>
-    const grid = document.getElementById('sitesGrid');
-    const placeholderCard = document.getElementById('placeholderCard');
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const openModalBtn = document.getElementById('openModalBtn');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const addSiteForm = document.getElementById('addSiteForm');
-    const searchInput = document.getElementById('searchInput');
+    function loadPreview(file, label) {
+      const frame = document.getElementById('liveFrame');
+      const title = document.getElementById('previewTitle');
+      const extLink = document.getElementById('previewExternalLink');
+      const section = document.getElementById('previewSection');
 
-    const STORAGE_KEY = 'timothy_techboston_sites_v1';
-
-    // Load saved custom sites from browser storage
-    function getSavedSites() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveSites(sites) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
-    }
-
-    function renderCustomSites() {
-      // Remove previously rendered dynamic cards
-      document.querySelectorAll('.card[data-dynamic="true"]').forEach(el => el.remove());
-
-      const sites = getSavedSites();
-      sites.forEach((site, index) => {
-        const card = document.createElement('a');
-        card.href = site.url;
-        card.target = '_blank';
-        card.rel = 'noopener';
-        card.className = 'card';
-        card.dataset.dynamic = 'true';
-
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <div class="icon-box">${escapeHTML(site.icon || '🌐')}</div>
-              <span class="tag">${escapeHTML(site.tag || 'Link')}</span>
-            </div>
-            <h3>${escapeHTML(site.title)}</h3>
-            <p>${escapeHTML(site.desc || site.url)}</p>
-          </div>
-          <div class="card-footer">
-            <span>Visit Site →</span>
-            <button type="button" class="delete-btn" data-index="${index}" title="Remove site">Remove</button>
-          </div>
-        `;
-
-        grid.insertBefore(card, placeholderCard);
-      });
-
-      // Attach delete handlers
-      document.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const idx = Number(btn.dataset.index);
-          const updated = getSavedSites().filter((_, i) => i !== idx);
-          saveSites(updated);
-          renderCustomSites();
-        });
-      });
-    }
-
-    function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    // Modal controls
-    function openModal() {
-      modalBackdrop.classList.add('open');
-      document.getElementById('siteTitle').focus();
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.remove('open');
-      addSiteForm.reset();
-    }
-
-    openModalBtn.addEventListener('click', openModal);
-    placeholderCard.addEventListener('click', openModal);
-    closeModalBtn.addEventListener('click', closeModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-
-    // Form submission
-    addSiteForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const newSite = {
-        title: document.getElementById('siteTitle').value.trim(),
-        url: document.getElementById('siteUrl').value.trim(),
-        desc: document.getElementById('siteDesc').value.trim(),
-        tag: document.getElementById('siteTag').value.trim() || 'Link',
-        icon: document.getElementById('siteIcon').value.trim() || '🌐'
-      };
-
-      const sites = getSavedSites();
-      sites.push(newSite);
-      saveSites(sites);
-      renderCustomSites();
-      closeModal();
-    });
-
-    // Live Search Filter
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase();
-      document.querySelectorAll('.card:not(.card-placeholder)').forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(query) ? 'flex' : 'none';
-      });
-    });
-
-    // Initial render
-    renderCustomSites();
-  </script>
-</body>
-</html>
+      frame.src = file
