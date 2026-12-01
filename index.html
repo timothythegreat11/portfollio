@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>enzo — Kinetic Gallery & Simulation Hub</title>
+  <title>Timothy's Home Page</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,6 @@
       --neon-cyan: #00f5d4;
       --neon-blue: #38bdf8;
       --neon-violet: #8b5cf6;
-      --neon-red: #ff2a55;
       --obsidian: #050814;
       --ice: #f0f9ff;
     }
@@ -37,49 +36,25 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Dark obsidian architectural glass panels */
-    .luxury-glass {
+    .glass-panel {
       background: linear-gradient(145deg, rgba(14, 24, 48, 0.82) 0%, rgba(7, 13, 28, 0.72) 100%);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       border: 1px solid rgba(56, 189, 248, 0.28);
       box-shadow:
         0 14px 36px -10px rgba(0, 0, 0, 0.65),
-        0 0 22px -6px rgba(0, 245, 212, 0.16),
+        0 0 22px -6px rgba(0, 245, 212, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: transform 0.25s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .portal-card:hover {
+    .site-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(0, 245, 212, 0.65);
+      border-color: rgba(0, 245, 212, 0.6);
       box-shadow:
         0 24px 48px -12px rgba(0, 0, 0, 0.8),
-        0 0 32px -4px rgba(0, 245, 212, 0.28),
+        0 0 30px -4px rgba(0, 245, 212, 0.25),
         inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .cta-cyan {
-      position: relative;
-      background: linear-gradient(180deg, #22f3ff 0%, #00d2ff 48%, #2563eb 100%);
-      border: 1px solid #7dd3fc;
-      color: #03111f;
-      box-shadow:
-        0 5px 0 #173a8a,
-        0 14px 28px -4px rgba(0, 245, 212, 0.42),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
-    }
-
-    .cta-cyan:hover {
-      filter: brightness(1.08);
-    }
-
-    .cta-cyan:active {
-      transform: translateY(4px);
-      box-shadow:
-        0 1px 0 #173a8a,
-        0 6px 14px -2px rgba(0, 245, 212, 0.35);
     }
 
     .grid-bg {
@@ -88,145 +63,79 @@
         linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
     }
-
-    @keyframes levitate {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .animate-levitate {
-      animation: levitate 3.6s ease-in-out infinite;
-    }
   </style>
 </head>
 <body class="grid-bg flex flex-col justify-between min-h-screen p-4 sm:p-6 md:p-8">
 
   <!-- Top Navigation Bar -->
   <header class="w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 z-10">
-    <a href="index.html" class="luxury-glass rounded-2xl px-4 py-2.5 flex items-center gap-3 no-underline">
-      <div class="relative w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
-           style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 18px rgba(0, 245, 212, 0.4);">
-        <div class="w-6 h-6 rounded-lg border border-white/85 bg-slate-950/35 flex items-end justify-center p-0.5">
-          <span class="w-3.5 h-3.5 rounded-full"
-                style="background: radial-gradient(circle at 32% 28%, #ff9eb5, #ff2a55 62%, #990024); box-shadow: 0 0 8px #ff2a55;"></span>
-        </div>
+    <a href="index.html" class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 no-underline">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-lg text-slate-950 shadow-lg"
+           style="background: linear-gradient(135deg, #00f5d4 0%, #38bdf8 55%, #8b5cf6 100%); box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);">
+        T
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <span class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">enzo</span>
-          <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border"
-                style="background: rgba(0, 245, 212, 0.14); border-color: rgba(0, 245, 212, 0.42); color: #00f5d4;">
-            Portal Hub
-          </span>
+          <span class="text-lg sm:text-xl font-black tracking-tight text-white leading-none">Timothy's Home Page</span>
         </div>
         <p class="text-[11px] font-medium text-sky-200/70 hidden sm:block mt-0.5">
-          Interactive Arcade & Simulation Suite
+          Personal Web Directory &amp; Projects
         </p>
       </div>
     </a>
 
-    <!-- Quick Jump Links -->
-    <nav class="luxury-glass rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
-      <a href="game1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#00f5d4] transition">
-        01 • Game
+    <!-- Quick Site Navigation -->
+    <nav class="glass-panel rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+      <a href="sim1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#38bdf8] transition no-underline">
+        Site 1 (sim1)
       </a>
-      <a href="sim1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#38bdf8] transition">
-        02 • Sim 1
+      <a href="sim2.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#c084fc] transition no-underline">
+        Site 2 (sim2)
       </a>
-      <a href="sim2.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#a855f7] transition">
-        03 • Sim 2
+      <a href="game1.html" class="px-3.5 py-2 rounded-xl text-sky-100 hover:bg-sky-500/20 hover:text-[#00f5d4] transition no-underline">
+        Site 3 (game1)
       </a>
     </nav>
   </header>
 
-  <!-- Main Landing Section -->
-  <main class="w-full max-w-6xl mx-auto my-8 sm:my-12 flex flex-col gap-10">
+  <!-- Main Content -->
+  <main class="w-full max-w-6xl mx-auto my-8 sm:my-10 flex flex-col gap-8">
 
-    <!-- Hero Banner -->
-    <section class="luxury-glass rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+    <!-- Hero Welcome Header -->
+    <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
       <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(0, 245, 212, 0.22), transparent 70%);"></div>
+           style="background: radial-gradient(circle, rgba(56, 189, 248, 0.2), transparent 70%);"></div>
       <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full pointer-events-none"
-           style="background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);"></div>
+           style="background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);"></div>
 
       <div class="relative z-10 max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-[#00f5d4]/40 mb-4">
-          <span class="w-2 h-2 rounded-full bg-[#00f5d4] animate-ping"></span>
-          <span class="text-[11px] font-mono-num font-bold uppercase tracking-widest text-[#00f5d4]">
-            3 Interactive Modules Online
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-400/35 mb-4">
+          <span class="w-2 h-2 rounded-full bg-[#00f5d4]"></span>
+          <span class="text-[11px] font-mono-num font-bold uppercase tracking-widest text-sky-200">
+            3 Sites Available
           </span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white leading-[1.08]">
-          Kinetic Arcade &amp; <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, #00f5d4, #38bdf8, #a855f7);">Simulation Gallery</span>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          Timothy's Home Page
         </h1>
 
-        <p class="text-sm sm:text-base text-sky-100/80 mt-4 leading-relaxed max-w-2xl">
-          Launch the flagship side-scroller <strong class="text-white">enzo</strong> or explore interactive physics and systems simulations. Open any module full-screen or test them right inside the live preview dock below.
+        <p class="text-sm sm:text-base text-sky-100/80 mt-3 leading-relaxed max-w-2xl">
+          Welcome! Choose any of my three sites below to open them full-screen, or switch between them directly inside the live site viewer at the bottom of the page.
         </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 mt-7">
-          <a href="game1.html" class="cta-cyan px-7 py-3.5 rounded-2xl font-black text-sm tracking-wider uppercase inline-flex items-center gap-2.5 no-underline">
-            <span>Launch Game 1</span>
-            <span>→</span>
-          </a>
-          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
-                  class="luxury-glass px-5 py-3.5 rounded-2xl font-bold text-sm text-sky-100 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 cursor-pointer">
-            Open Live Preview Dock
-          </button>
-        </div>
       </div>
     </section>
 
-    <!-- 3-Site Directory Cards -->
+    <!-- All 3 Sites Grid -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-      <!-- Card 1: game1.html -->
-      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
+      <!-- Site 1: sim1.html -->
+      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
-                 style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 22px rgba(0, 245, 212, 0.4);">
-              <div class="w-8 h-8 rounded-lg border-2 border-white/90 bg-slate-950/35 flex items-end justify-center p-1">
-                <span class="w-4 h-4 rounded-full"
-                      style="background: radial-gradient(circle at 32% 28%, #ff9eb5, #ff2a55 65%, #990024); box-shadow: 0 0 8px #ff2a55;"></span>
-              </div>
-            </div>
-            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#00f5d4]/40 text-[#00f5d4]">
-              game1.html
-            </span>
-          </div>
-
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#00f5d4]">
-            Kinetic Glass Side-Scroller
-          </span>
-          <h2 class="text-2xl font-black text-white mt-1">enzo</h2>
-          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Fire escalating volleys of neon ruby spheres into moving cryo-crystal vessels, thread Plasma Rings, and trigger 5x Hyperdrive combos.
-          </p>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
-          <a href="game1.html"
-             class="cta-cyan flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center no-underline">
-            Play Fullscreen
-          </a>
-          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
-                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 transition cursor-pointer">
-            Preview
-          </button>
-        </div>
-      </article>
-
-      <!-- Card 2: sim1.html -->
-      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
-                 style="animation-delay: 0.4s; background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); box-shadow: 0 0 22px rgba(56, 189, 248, 0.4);">
-              <svg class="w-7 h-7 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" />
-              </svg>
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-slate-950"
+                 style="background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);">
+              01
             </div>
             <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#38bdf8]/40 text-[#38bdf8]">
               sim1.html
@@ -234,11 +143,11 @@
           </div>
 
           <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#38bdf8]">
-            Interactive Environment
+            Website 01
           </span>
-          <h2 class="text-2xl font-black text-white mt-1">Simulation 01</h2>
+          <h2 class="text-2xl font-black text-white mt-1">Site 1 — Sim 1</h2>
           <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Real-time interactive simulation module. Launch full-screen for maximum viewport precision or inspect live in the embedded stage below.
+            Interactive simulation site 1. Open in a full browser window or load it directly in the embedded viewer below.
           </p>
         </div>
 
@@ -246,25 +155,22 @@
           <a href="sim1.html"
              class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110"
              style="background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #2563eb 100%); box-shadow: 0 4px 0 #1e3a8a;">
-            Open Sim 1
+            Visit Site 1
           </a>
-          <button type="button" onclick="loadPreview('sim1.html', 'Simulation 01 — Interactive Module')"
+          <button type="button" onclick="loadSite('sim1.html', 'Site 1 — sim1.html')"
                   class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#38bdf8] hover:border-[#38bdf8]/50 transition cursor-pointer">
             Preview
           </button>
         </div>
       </article>
 
-      <!-- Card 3: sim2.html -->
-      <article class="luxury-glass portal-card rounded-3xl p-6 flex flex-col justify-between">
+      <!-- Site 2: sim2.html -->
+      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center animate-levitate"
-                 style="animation-delay: 0.8s; background: linear-gradient(135deg, #a855f7 0%, #4338ca 100%); box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);">
-              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
-              </svg>
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-white"
+                 style="background: linear-gradient(135deg, #a855f7 0%, #4338ca 100%); box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);">
+              02
             </div>
             <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#a855f7]/45 text-[#c084fc]">
               sim2.html
@@ -272,11 +178,11 @@
           </div>
 
           <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#c084fc]">
-            Interactive Environment
+            Website 02
           </span>
-          <h2 class="text-2xl font-black text-white mt-1">Simulation 02</h2>
+          <h2 class="text-2xl font-black text-white mt-1">Site 2 — Sim 2</h2>
           <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
-            Secondary interactive simulation lab. Jump straight into the dedicated page or test parameters directly in the live preview viewport.
+            Interactive simulation site 2. Launch the full page or test it right inside the site viewer below.
           </p>
         </div>
 
@@ -284,10 +190,45 @@
           <a href="sim2.html"
              class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline transition hover:brightness-110"
              style="background: linear-gradient(180deg, #c084fc 0%, #9333ea 55%, #581c87 100%); box-shadow: 0 4px 0 #3b0764;">
-            Open Sim 2
+            Visit Site 2
           </a>
-          <button type="button" onclick="loadPreview('sim2.html', 'Simulation 02 — Interactive Module')"
+          <button type="button" onclick="loadSite('sim2.html', 'Site 2 — sim2.html')"
                   class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#c084fc] hover:border-[#a855f7]/50 transition cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- Site 3: game1.html -->
+      <article class="glass-panel site-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base text-slate-950"
+                 style="background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 20px rgba(0, 245, 212, 0.35);">
+              03
+            </div>
+            <span class="font-mono-num text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#00f5d4]/40 text-[#00f5d4]">
+              game1.html
+            </span>
+          </div>
+
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#00f5d4]">
+            Website 03
+          </span>
+          <h2 class="text-2xl font-black text-white mt-1">Site 3 — Game 1 (enzo)</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Kinetic glass side-scroller game. Drop ruby spheres into moving vessels, hit Plasma Rings, and build combo multipliers.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="game1.html"
+             class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110"
+             style="background: linear-gradient(180deg, #22f3ff 0%, #00d2ff 48%, #2563eb 100%); box-shadow: 0 4px 0 #173a8a;">
+            Visit Site 3
+          </a>
+          <button type="button" onclick="loadSite('game1.html', 'Site 3 — game1.html (enzo)')"
+                  class="px-3.5 py-3 rounded-xl bg-slate-900/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#00f5d4] hover:border-[#00f5d4]/50 transition cursor-pointer">
             Preview
           </button>
         </div>
@@ -295,38 +236,38 @@
 
     </section>
 
-    <!-- Interactive Live Viewport Dock -->
-    <section id="previewSection" class="luxury-glass rounded-3xl p-4 sm:p-5">
+    <!-- Embedded Live Site Viewer -->
+    <section id="viewerSection" class="glass-panel rounded-3xl p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
         <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#00f5d4]"></span>
-          <span id="previewTitle" class="text-xs sm:text-sm font-extrabold tracking-wide text-white">
-            Live Stage • enzo — Kinetic Glass Side-Scroller
+          <span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span>
+          <span id="viewerTitle" class="text-xs sm:text-sm font-extrabold tracking-wide text-white">
+            Site Viewer • Site 1 — sim1.html
           </span>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="loadPreview('game1.html', 'enzo — Kinetic Glass Side-Scroller')"
-                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#00f5d4] hover:bg-sky-950 transition cursor-pointer">
-            game1.html
-          </button>
-          <button type="button" onclick="loadPreview('sim1.html', 'Simulation 01 — Interactive Module')"
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="loadSite('sim1.html', 'Site 1 — sim1.html')"
                   class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#38bdf8] hover:bg-sky-950 transition cursor-pointer">
-            sim1.html
+            Site 1
           </button>
-          <button type="button" onclick="loadPreview('sim2.html', 'Simulation 02 — Interactive Module')"
+          <button type="button" onclick="loadSite('sim2.html', 'Site 2 — sim2.html')"
                   class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#c084fc] hover:bg-sky-950 transition cursor-pointer">
-            sim2.html
+            Site 2
           </button>
-          <a id="previewExternalLink" href="game1.html"
-             class="px-3 py-1.5 rounded-lg bg-[#00f5d4]/15 border border-[#00f5d4]/45 text-xs font-bold text-[#00f5d4] hover:bg-[#00f5d4]/25 transition no-underline">
-            Expand ↗
+          <button type="button" onclick="loadSite('game1.html', 'Site 3 — game1.html (enzo)')"
+                  class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-sky-400/30 text-xs font-mono-num font-bold text-[#00f5d4] hover:bg-sky-950 transition cursor-pointer">
+            Site 3
+          </button>
+          <a id="viewerExternalLink" href="sim1.html"
+             class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-400/45 text-xs font-bold text-sky-200 hover:bg-sky-500/25 transition no-underline">
+            Open Full Page ↗
           </a>
         </div>
       </div>
 
       <div class="w-full h-[520px] sm:h-[600px] rounded-2xl overflow-hidden border border-sky-400/30 bg-[#040814]">
-        <iframe id="liveFrame" src="game1.html" title="Interactive Site Preview"
+        <iframe id="siteFrame" src="sim1.html" title="Timothy's Site Preview"
                 class="w-full h-full border-0 block"></iframe>
       </div>
     </section>
@@ -335,15 +276,22 @@
 
   <!-- Footer -->
   <footer class="w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-300/60 font-mono-num">
-    <span>enzo • Unified Project Landing Page</span>
-    <span>Files linked: game1.html • sim1.html • sim2.html</span>
+    <span>Timothy's Home Page</span>
+    <span>Sites: sim1.html • sim2.html • game1.html</span>
   </footer>
 
   <script>
-    function loadPreview(file, label) {
-      const frame = document.getElementById('liveFrame');
-      const title = document.getElementById('previewTitle');
-      const extLink = document.getElementById('previewExternalLink');
-      const section = document.getElementById('previewSection');
+    function loadSite(file, label) {
+      const frame = document.getElementById('siteFrame');
+      const title = document.getElementById('viewerTitle');
+      const extLink = document.getElementById('viewerExternalLink');
+      const section = document.getElementById('viewerSection');
 
-      frame.src = file
+      frame.src = file;
+      title.textContent = 'Site Viewer • ' + label;
+      extLink.href = file;
+      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+</body>
+</html>
