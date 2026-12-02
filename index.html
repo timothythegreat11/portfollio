@@ -5,123 +5,468 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Timothy's Home Page</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
+    :root {
+      --cyan: #00f5d4;
+      --blue: #38bdf8;
+      --violet: #a855f7;
+      --obsidian: #040711;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
       margin: 0;
+      padding: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #090d16 0%, #111827 50%, #090d16 100%);
+      background-color: var(--obsidian);
       color: #f8fafc;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
     }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .card {
-      background: rgba(30, 41, 59, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      backdrop-filter: blur(14px);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
     }
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #38bdf8;
-      box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.25);
+
+    /* Interactive Canvas Layer */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Content layer floats above interactive canvas */
+    .ui-layer {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .ui-interactive {
+      pointer-events: auto;
+    }
+
+    /* Hyper-Glass Panels */
+    .cyber-glass {
+      background: linear-gradient(145deg, rgba(13, 22, 44, 0.78) 0%, rgba(6, 11, 24, 0.68) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow:
+        0 20px 50px -15px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* 3D Tilt & Spotlight Site Cards */
+    .site-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .site-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 245, 212, 0.16),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .site-card:hover::before {
+      opacity: 1;
+    }
+
+    .site-card:hover {
+      border-color: rgba(0, 245, 212, 0.65);
+      box-shadow:
+        0 28px 60px -15px rgba(0, 0, 0, 0.9),
+        0 0 35px -6px rgba(0, 245, 212, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* Animated Shimmer Title */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #ffffff, #00f5d4, #38bdf8, #c084fc, #ffffff);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .badge-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="flex flex-col justify-between p-6 sm:p-10">
+<body class="flex flex-col justify-between p-4 sm:p-7 md:p-10">
 
-  <!-- Top Header -->
-  <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
-    <div class="flex items-center gap-3.5">
-      <div class="w-11 h-11 rounded-xl bg-sky-500 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-sky-500/30">
+  <!-- Interactive Floating Particles & Shockwave Background -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Top Navigation Header -->
+  <header class="ui-layer w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+    <a href="index.html" class="ui-interactive cyber-glass rounded-2xl px-4 py-2.5 flex items-center gap-3.5 no-underline group">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-xl text-slate-950 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
+           style="background: linear-gradient(135deg, #00f5d4 0%, #38bdf8 55%, #a855f7 100%); box-shadow: 0 0 22px rgba(0, 245, 212, 0.45);">
         T
       </div>
       <div>
-        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Timothy's Home Page</h1>
-        <p class="text-xs text-slate-400">Personal Website Hub</p>
+        <span class="text-lg sm:text-xl font-black tracking-tight text-white block leading-none">
+          Timothy's Home Page
+        </span>
+        <span class="mono text-[10px] uppercase tracking-widest text-[#00f5d4] block mt-1">
+          Interactive Web Hub
+        </span>
       </div>
-    </div>
+    </a>
 
-    <nav class="flex items-center gap-2 text-sm font-bold">
-      <a href="sim1.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 1</a>
-      <a href="sim2.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 2</a>
-      <a href="game1.html" class="px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-sky-500 hover:text-slate-950 transition">Site 3</a>
+    <!-- Quick Nav -->
+    <nav class="ui-interactive cyber-glass rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+      <a href="sim1.html" class="px-4 py-2 rounded-xl text-sky-100 hover:bg-sky-400/20 hover:text-[#38bdf8] transition no-underline">
+        sim1
+      </a>
+      <a href="sim2.html" class="px-4 py-2 rounded-xl text-sky-100 hover:bg-purple-400/20 hover:text-[#c084fc] transition no-underline">
+        sim2
+      </a>
+      <a href="game1.html" class="px-4 py-2 rounded-xl text-sky-100 hover:bg-teal-400/20 hover:text-[#00f5d4] transition no-underline">
+        game1
+      </a>
     </nav>
   </header>
 
-  <!-- Main Directory -->
-  <main class="w-full max-w-5xl mx-auto my-10">
-    <div class="mb-8">
-      <span class="mono text-xs uppercase tracking-widest text-sky-400 font-bold">Welcome to Timothy's Home Page</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">My Sites</h2>
-      <p class="text-slate-400 mt-2 text-sm sm:text-base">Select any site below to open it.</p>
-    </div>
+  <!-- Main Content -->
+  <main class="ui-layer w-full max-w-6xl mx-auto my-8 sm:my-12 flex flex-col gap-9">
 
-    <!-- 3 Sites Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Hero Banner -->
+    <section class="ui-interactive cyber-glass rounded-3xl p-7 sm:p-11 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/75 border border-[#00f5d4]/40">
+          <span class="w-2 h-2 rounded-full bg-[#00f5d4] animate-ping"></span>
+          <span class="mono text-[11px] font-bold uppercase tracking-widest text-[#00f5d4]">
+            Timothy's Home Page • Live
+          </span>
+        </div>
 
-      <!-- Site 1 -->
-      <a href="sim1.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
+        <span class="mono text-[11px] text-sky-300/75 bg-slate-950/60 border border-sky-400/20 px-3 py-1 rounded-full">
+          Tip: Touch or click the background to create energy ripples!
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.06] shimmer-text">
+        Timothy's Home Page
+      </h1>
+
+      <p class="text-sm sm:text-base text-sky-100/80 mt-4 max-w-2xl leading-relaxed">
+        Welcome to my personal site hub. Launch <strong class="text-[#38bdf8]">sim1</strong>, <strong class="text-[#c084fc]">sim2</strong>, or <strong class="text-[#00f5d4]">game1</strong> in full screen, or test them live right on this page.
+      </p>
+    </section>
+
+    <!-- 3 Site Cards: sim1, sim2, game1 -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- sim1 -->
+      <article class="ui-interactive cyber-glass site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30">SITE 01</span>
-            <span class="mono text-xs text-slate-400">sim1.html</span>
+          <div class="flex items-center justify-between mb-6">
+            <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-slate-950 font-black text-lg"
+                 style="background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </div>
+            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-slate-950/85 border border-[#38bdf8]/40 text-[#38bdf8]">
+              sim1.html
+            </span>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-sky-400 transition">Site 1</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-            Open Simulation Site 1 in your browser.
+
+          <span class="mono text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">Simulation 01</span>
+          <h2 class="text-3xl font-black text-white mt-1 tracking-tight">sim1</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Interactive simulation environment. Launch full screen or load it inside the live preview dock below.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-sky-400">
-          <span>Open Site 1</span>
-          <span>→</span>
-        </div>
-      </a>
 
-      <!-- Site 2 -->
-      <a href="sim2.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
+        <div class="mt-7 pt-5 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="sim1.html"
+             class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #2563eb 100%); box-shadow: 0 4px 0 #1e3a8a;">
+            Launch sim1
+          </a>
+          <button type="button" onclick="loadPreview('sim1.html', 'sim1')"
+                  class="px-4 py-3.5 rounded-xl bg-slate-950/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#38bdf8] hover:border-[#38bdf8]/60 transition cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- sim2 -->
+      <article class="ui-interactive cyber-glass site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-400 border border-purple-500/30">SITE 02</span>
-            <span class="mono text-xs text-slate-400">sim2.html</span>
+          <div class="flex items-center justify-between mb-6">
+            <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-lg"
+                 style="animation-delay: 0.4s; background: linear-gradient(135deg, #c084fc 0%, #6d28d9 100%); box-shadow: 0 0 24px rgba(168, 85, 247, 0.45);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+              </svg>
+            </div>
+            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-slate-950/85 border border-[#c084fc]/40 text-[#c084fc]">
+              sim2.html
+            </span>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-purple-400 transition">Site 2</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-            Open Simulation Site 2 in your browser.
+
+          <span class="mono text-[11px] font-bold uppercase tracking-widest text-[#c084fc]">Simulation 02</span>
+          <h2 class="text-3xl font-black text-white mt-1 tracking-tight">sim2</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Interactive simulation lab. Open in a dedicated browser window or preview directly on the home page.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-purple-400">
-          <span>Open Site 2</span>
-          <span>→</span>
-        </div>
-      </a>
 
-      <!-- Site 3 -->
-      <a href="game1.html" class="card rounded-2xl p-6 flex flex-col justify-between no-underline group">
+        <div class="mt-7 pt-5 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="sim2.html"
+             class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(180deg, #d8b4fe 0%, #9333ea 55%, #581c87 100%); box-shadow: 0 4px 0 #3b0764;">
+            Launch sim2
+          </a>
+          <button type="button" onclick="loadPreview('sim2.html', 'sim2')"
+                  class="px-4 py-3.5 rounded-xl bg-slate-950/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#c084fc] hover:border-[#c084fc]/60 transition cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </article>
+
+      <!-- game1 -->
+      <article class="ui-interactive cyber-glass site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="mono text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SITE 03</span>
-            <span class="mono text-xs text-slate-400">game1.html</span>
+          <div class="flex items-center justify-between mb-6">
+            <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-slate-950 font-black text-lg"
+                 style="animation-delay: 0.8s; background: linear-gradient(135deg, #00f5d4 0%, #2563eb 100%); box-shadow: 0 0 24px rgba(0, 245, 212, 0.45);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-slate-950/85 border border-[#00f5d4]/40 text-[#00f5d4]">
+              game1.html
+            </span>
           </div>
-          <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition">Site 3</h3>
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
-            Open Game Site 3 in your browser.
+
+          <span class="mono text-[11px] font-bold uppercase tracking-widest text-[#00f5d4]">Arcade Side-Scroller</span>
+          <h2 class="text-3xl font-black text-white mt-1 tracking-tight">game1</h2>
+          <p class="text-sm text-sky-100/75 mt-2.5 leading-relaxed">
+            Kinetic glass arcade game with fullscreen mode, Plasma Rings, and Hyperdrive score multipliers.
           </p>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between text-sm font-bold text-emerald-400">
-          <span>Open Site 3</span>
-          <span>→</span>
-        </div>
-      </a>
 
-    </div>
+        <div class="mt-7 pt-5 border-t border-sky-400/15 flex items-center gap-2.5">
+          <a href="game1.html"
+             class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-slate-950 no-underline transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(180deg, #22f3ff 0%, #00d2ff 48%, #2563eb 100%); box-shadow: 0 4px 0 #173a8a;">
+            Play game1
+          </a>
+          <button type="button" onclick="loadPreview('game1.html', 'game1')"
+                  class="px-4 py-3.5 rounded-xl bg-slate-950/80 border border-sky-400/30 text-xs font-bold text-sky-200 hover:text-[#00f5d4] hover:border-[#00f5d4]/60 transition cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Live Interactive Preview Dock -->
+    <section id="previewDock" class="ui-interactive cyber-glass rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#00f5d4]"></span>
+          <span id="dockTitle" class="text-xs sm:text-sm font-extrabold tracking-wide text-white">
+            Live Preview • game1
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="loadPreview('sim1.html', 'sim1')"
+                  class="mono px-3 py-1.5 rounded-lg bg-slate-950/90 border border-sky-400/30 text-xs font-bold text-[#38bdf8] hover:border-[#38bdf8] transition cursor-pointer">
+            sim1
+          </button>
+          <button type="button" onclick="loadPreview('sim2.html', 'sim2')"
+                  class="mono px-3 py-1.5 rounded-lg bg-slate-950/90 border border-sky-400/30 text-xs font-bold text-[#c084fc] hover:border-[#c084fc] transition cursor-pointer">
+            sim2
+          </button>
+          <button type="button" onclick="loadPreview('game1.html', 'game1')"
+                  class="mono px-3 py-1.5 rounded-lg bg-slate-950/90 border border-sky-400/30 text-xs font-bold text-[#00f5d4] hover:border-[#00f5d4] transition cursor-pointer">
+            game1
+          </button>
+          <a id="dockOpenFull" href="game1.html"
+             class="px-3 py-1.5 rounded-lg bg-[#00f5d4]/15 border border-[#00f5d4]/45 text-xs font-bold text-[#00f5d4] hover:bg-[#00f5d4]/25 transition no-underline">
+            Open Full Page ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="w-full h-[520px] sm:h-[600px] rounded-2xl overflow-hidden border border-sky-400/25 bg-[#03050c]">
+        <iframe id="dockFrame" src="game1.html" title="Site Preview" class="w-full h-full border-0 block"></iframe>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
-  <footer class="w-full max-w-5xl mx-auto border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 mono">
-    <span>© Timothy's Home Page</span>
-    <span>sim1.html • sim2.html • game1.html</span>
+  <footer class="ui-layer w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-300/60 mono">
+    <span>Timothy's Home Page</span>
+    <span>sim1 • sim2 • game1</span>
   </footer>
 
-</body>
-</html>
+  <script>
+    // ---------- Preview Switcher ----------
+    function loadPreview(file, name) {
+      document.getElementById('dockFrame').src = file;
+      document.getElementById('dockTitle').textContent = 'Live Preview • ' + name;
+      document.getElementById('dockOpenFull').href = file;
+      document.getElementById('previewDock').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ---------- 3D Card Tilt & Spotlight ----------
+    document.querySelectorAll('.site-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        const rotateY = ((x / rect.width) - 0.5) * 9;
+        const rotateX = (0.5 - (y / rect.height)) * 9;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // ---------- Interactive Floating Background Animation ----------
+    (() => {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      const ripples = [];
+      const floaters = [];
+      const COLORS = ['#00f5d4', '#38bdf8', '#a855f7', '#ff2a55'];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Create floating interactive orbs & geometric crystals
+      const count = Math.min(65, Math.max(32, Math.floor((w * h) / 22000)));
+      for (let i = 0; i < count; i++) {
+        const shapes = ['circle', 'ring', 'diamond', 'triangle'];
+        floaters.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          r: 4 + Math.random() * 11,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          color: COLORS[i % COLORS.length],
+          shape: shapes[i % shapes.length]
+        });
+      }
+
+      // Mouse & Touch interactions
+      function updatePointer(x, y) {
+        pointer.x = x;
+        pointer.y = y;
+        pointer.active = true;
+      }
+
+      function triggerPulse(x, y) {
+        ripples.push({ x, y, r: 8, maxR: 260, alpha: 0.9 });
+        for (const f of floaters) {
+          const dx = f.x - x;
+          const dy = f.y - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 260 && dist > 0.1) {
+            const force = ((260 - dist) / 260) * 9;
+            f.vx += (dx / dist) * force;
+            f.vy += (dy / dist) * force;
+          }
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+      window.addEventListener('mouseleave', () => { pointer.active = false; });
+      canvas.addEventListener('mousedown', (e) => triggerPulse(e.clientX, e.clientY));
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          updatePointer(t.clientX, t.clientY);
+          if (e.target === canvas) triggerPulse(t.clientX, t.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => { pointer.active = false; });
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Ambient radial backdrop glow
+        const bg = ctx.createRadialGradient(w * 0.5, h * 0.15, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+        bg.addColorStop(0, '#0d1b3e');
+        bg.addColorStop(0.55, '#060b19');
+        bg.addColorStop(1, '#03050c');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Update & draw click/touch shockwave ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 7;
+          rp.alpha -= 0.022;
+          if (
