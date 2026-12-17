@@ -108,6 +108,9 @@
       <a href="game1.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-emerald-500 hover:text-white transition no-underline">
         game1
       </a>
+      <a href="notes.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-[#43bc65] hover:text-white transition no-underline">
+        notes
+      </a>
     </nav>
   </header>
 
@@ -134,12 +137,12 @@
       </h1>
 
       <p class="text-sm sm:text-base text-slate-700 font-medium mt-3.5 max-w-2xl leading-relaxed">
-        Welcome! Open <strong class="text-blue-700 font-extrabold">sim1</strong>, <strong class="text-purple-700 font-extrabold">sim2</strong>, or <strong class="text-emerald-700 font-extrabold">game1</strong> full-screen below, or test them directly in the live preview dock.
+        Welcome! Open <strong class="text-blue-700 font-extrabold">sim1</strong>, <strong class="text-purple-700 font-extrabold">sim2</strong>, <strong class="text-emerald-700 font-extrabold">game1</strong>, or <strong class="text-[#2f8f4b] font-extrabold">notes</strong> full-screen below, or test them directly in the live preview dock.
       </p>
     </section>
 
-    <!-- 3 Site Cards: sim1, sim2, game1 -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- 4 Site Cards: sim1, sim2, game1, notes -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
       <!-- sim1 -->
       <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
@@ -248,6 +251,43 @@
         </div>
       </article>
 
+      <!-- notes -->
+      <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-[#4eff80] shadow-lg border border-[#4eff80]/50"
+                 style="animation-delay: 1.2s; background: linear-gradient(135deg, #0b100d 0%, #1d3b26 100%);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h7l5-5V7a2 2 0 00-2-2h-2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 21v-4a1 1 0 011-1h4" />
+              </svg>
+            </div>
+            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-[#43bc65]/15 border border-[#43bc65]/40 text-[#227a3c]">
+              notes.html
+            </span>
+          </div>
+
+          <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-[#2b8f48]">MA // Customs</span>
+          <h2 class="text-3xl font-black text-slate-900 mt-1 tracking-tight">notes</h2>
+          <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">
+            Neon sticky notes board with rider login, custom glow colors, categories, and persistent saving.
+          </p>
+        </div>
+
+        <div class="mt-7 pt-5 border-t border-slate-900/10 flex items-center gap-2.5">
+          <a href="notes.html"
+             class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(135deg, #378136 0%, #43bc65 100%);">
+            Open notes
+          </a>
+          <button type="button" onclick="loadPreview('notes.html', 'notes')"
+                  class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-[#43bc65] hover:text-[#2b8f48] transition cursor-pointer">
+            Preview
+          </button>
+        </div>
+      </article>
+
     </section>
 
     <!-- Live Interactive Preview Dock -->
@@ -273,6 +313,10 @@
                   class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition cursor-pointer">
             game1
           </button>
+          <button type="button" onclick="loadPreview('notes.html', 'notes')"
+                  class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#2b8f48] hover:bg-green-50 transition cursor-pointer">
+            notes
+          </button>
           <a id="dockOpenFull" href="game1.html"
              class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-xs font-bold text-white hover:bg-slate-800 transition no-underline">
             Open Full Page ↗
@@ -291,7 +335,7 @@
   <!-- Footer -->
   <footer class="relative z-10 w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-900/80 mono">
     <span>Timothy's Home Page</span>
-    <span>sim1 • sim2 • game1</span>
+    <span>sim1 • sim2 • game1 • notes</span>
   </footer>
 
   <script>
