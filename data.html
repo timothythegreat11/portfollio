@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://tbaria.com/projects/persist.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MA customs — Neon Sticky Notes</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & THEME TOKENS
+       Dark space palette accented with neon versions of user's favorite colors:
+       #43bc65 (Emerald), #c3503c (Crimson), #378136 (Forest), #738576 (Steel Sage)
+       ========================================================================== */
+    :root {
+      --bg-void: #050706;
+      --bg-deep: #0b100d;
+      --panel-bg: rgba(14, 20, 17, 0.9);
+      --input-bg: #070a08;
+
+      /* User Signature Colors & Neon Enhancements */
+      --emerald-base: #43bc65;
+      --emerald-neon: #4eff80;
+      --emerald-glow: rgba(78, 255, 128, 0.55);
+
+      --crimson-base: #c3503c;
+      --crimson-neon: #ff6247;
+      --crimson-glow: rgba(255, 98, 71, 0.55);
+
+      --forest-base: #378136;
+      --forest-neon: #57e054;
+      --forest-glow: rgba(87, 224, 84, 0.5);
+
+      --sage-base: #738576;
+      --sage-neon: #b2ccb6;
+      --sage-glow: rgba(178, 204, 182, 0.45);
+
+      --text-primary: #f2f6f3;
+      --text-secondary: #a1b0a5;
+      --text-muted: #627367;
+
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       DEEP SPACE & HARD INDUSTRIAL BACKGROUND
+       ========================================================================== */
+    #space-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(67, 188, 101, 0.09) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(195, 80, 60, 0.08) 0%, transparent 50%),
+        linear-gradient(to right, rgba(115, 133, 118, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(115, 133, 118, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4.5rem;
+    }
+
+    /* ==========================================================================
+       HEADER & BRANDING ("MA customs")
+       ========================================================================== */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.85rem;
+      border-bottom: 1px solid rgba(115, 133, 118, 0.22);
+      position: relative;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      width: 220px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--emerald-neon), var(--crimson-neon), transparent);
+      box-shadow: 0 0 16px var(--emerald-glow);
+    }
+
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(55, 129, 54, 0.16);
+      border: 1px solid rgba(67, 188, 101, 0.38);
+      color: var(--emerald-neon);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 0 18px rgba(67, 188, 101, 0.16);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-neon);
+      box-shadow: 0 0 8px var(--emerald-neon);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .brand-title {
+      font-size: clamp(2.4rem, 5.2vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      text-shadow: 0 0 30px rgba(67, 188, 101, 0.25);
+    }
+
+    .brand-title .accent-ma {
+      color: var(--emerald-neon);
+      text-shadow: 0 0 22px var(--emerald-glow);
+    }
+
+    .brand-title .accent-slash {
+      color: var(--crimson-neon);
+      font-weight: 300;
+      text-shadow: 0 0 18px var(--crimson-glow);
+    }
+
+    .welcome-message {
+      margin-top: 0.65rem;
+      font-size: clamp(0.98rem, 2.2vw, 1.22rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--sage-neon);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .welcome-message span {
+      color: var(--crimson-neon);
+      text-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    /* ==========================================================================
+       RIDER ACCOUNT BAR & LOGIN MODAL
+       ========================================================================== */
+    .account-bar {
+      margin-top: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(11, 16, 13, 0.88);
+      border: 1px solid rgba(115, 133, 118, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .rider-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .rider-badge strong {
+      color: var(--emerald-neon);
+      text-shadow: 0 0 10px var(--emerald-glow);
+    }
+
+    .account-btn {
+      padding: 0.34rem 0.82rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 1px solid rgba(67, 188, 101, 0.5);
+      background: rgba(67, 188, 101, 0.16);
+      color: var(--emerald-neon);
+      transition: all 0.18s ease;
+    }
+
+    .account-btn:hover {
+      background: var(--emerald-base);
+      color: #030804;
+      box-shadow: 0 0 16px var(--emerald-glow);
+    }
+
+    .account-btn.logout-btn {
+      border-color: rgba(195, 80, 60, 0.5);
+      background: rgba(195, 80, 60, 0.14);
+      color: var(--crimson-neon);
+    }
+
+    .account-btn.logout-btn:hover {
+      background: var(--crimson-base);
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--crimson-glow);
+    }
+
+    .auth-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(3, 5, 4, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .auth-modal-backdrop.open {
+      display: flex;
+    }
+
+    .auth-modal {
+      width: 100%;
+      max-width: 420px;
+      padding: 1.65rem;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 16, 13, 0.96);
+      border: 1.5px solid var(--emerald-neon);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.9),
+        0 0 34px rgba(78, 255, 128, 0.28);
+      animation: stickyPopIn 0.26s ease forwards;
+    }
+
+    .auth-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .auth-modal-title {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-neon);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-tab {
+      padding: 0.52rem;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1px solid rgba(115, 133, 118, 0.28);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .auth-tab.active {
+      border-color: var(--emerald-neon);
+      color: #ffffff;
+      background: rgba(67, 188, 101, 0.18);
+      box-shadow: 0 0 14px rgba(78, 255, 128, 0.25);
+    }
+
+    .auth-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .auth-hint {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       QUICK NOTE COMPOSER BAR
+       ========================================================================== */
+    .note-composer {
+      max-width: 760px;
+      margin: 0 auto 2rem;
+      padding: 1.35rem;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 16, 13, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(67, 188, 101, 0.42);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.82),
+        0 0 28px rgba(67, 188, 101, 0.16);
+    }
+
+    .composer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .composer-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald-neon);
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sync-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--emerald-neon);
+      background: rgba(67, 188, 101, 0.14);
+      border: 1px solid rgba(67, 188, 101, 0.35);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .notes-count-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sage-neon);
+      background: rgba(115, 133, 118, 0.14);
+      border: 1px solid rgba(115, 133, 118, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .composer-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(115, 133, 118, 0.32);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      padding: 0.78rem 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--emerald-neon);
+      box-shadow: 0 0 0 3px rgba(67, 188, 101, 0.18);
+    }
+
+    .note-title-input {
+      font-weight: 600;
+    }
+
+    .note-category-select {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald-neon);
+      cursor: pointer;
+    }
+
+    .note-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* Neon Sticky Note Color Picker */
+    .glow-picker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .glow-swatch {
+      position: relative;
+    }
+
+    .glow-swatch input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.48rem 0.78rem;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1px solid rgba(115, 133, 118, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .glow-swatch input:checked + .swatch-pill {
+      color: #ffffff;
+      border-color: var(--swatch-color);
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 0 16px var(--swatch-glow);
+    }
+
+    .add-note-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--emerald-neon);
+      background: linear-gradient(135deg, var(--forest-base), var(--emerald-base));
+      color: #030804;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 0 22px rgba(67, 188, 101, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .add-note-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow:
+        0 0 32px rgba(78, 255, 128, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .add-note-btn:active {
+      transform: translateY(1px);
+    }
+
+    .note-error {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: rgba(195, 80, 60, 0.18);
+      border: 1px solid var(--crimson-neon);
+      color: #ffb8ac;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .note-error.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       NEON STICKY NOTES GRID
+       ========================================================================== */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .sticky-note {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 225px;
+      padding: 1.45rem 1.35rem 1.15rem;
+      border-radius: 4px 16px 16px 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      animation: stickyPopIn 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+      overflow: hidden;
+    }
+
+    /* Subtle sticky-note tape / pin glow at top center */
+    .sticky-note::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 5px;
+      border-radius: 0 0 6px 6px;
+      opacity: 0.95;
+    }
+
+    /* Folded corner accent on bottom-right */
+    .sticky-note::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.14) 50%);
+      border-top-left-radius: 6px;
+      pointer-events: none;
+    }
+
+    @keyframes stickyPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.72) translateY(18px) rotate(-3deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-2px) rotate(0.8deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotate(var(--tilt, 0deg));
+      }
+    }
+
+    .sticky-note:hover {
+      transform: translateY(-6px) scale(1.015) rotate(0deg) !important;
+      z-index: 4;
+    }
+
+    /* Neon Sticky Theme 1: #43bc65 (Neon Emerald) */
+    .sticky-note[data-glow="#43bc65"] {
+      background: linear-gradient(160deg, rgba(20, 48, 30, 0.94), rgba(10, 22, 15, 0.96));
+      border: 1.5px solid #4eff80;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(78, 255, 128, 0.34),
+        inset 0 0 22px rgba(67, 188, 101, 0.16);
+    }
+    .sticky-note[data-glow="#43bc65"]::before {
+      background: #4eff80;
+      box-shadow: 0 0 14px #4eff80;
+    }
+    .sticky-note[data-glow="#43bc65"]:hover {
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.85),
+        0 0 38px rgba(78, 255, 128, 0.62),
+        inset 0 0 26px rgba(67, 188, 101, 0.24);
+    }
+
+    /* Neon Sticky Theme 2: #c3503c (Neon Crimson) */
+    .sticky-note[data-glow="#c3503c"] {
+      background: linear-gradient(160deg, rgba(52, 22, 18, 0.94), rgba(24, 10, 9, 0.96));
+      border: 1.5px solid #ff6247;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(255, 98, 71, 0.34),
+        inset 0 0 22px rgba(195, 80, 60, 0.18);
+    }
+    .sticky-note[data-glow="#c3503c"]::before {
+      background: #ff6247;
+      box-shadow: 0 0 14px #ff6247;
+    }
+    .sticky-note[data-glow="#c3503c"]:hover {
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.85),
+        0 0 38px rgba(255, 98, 71, 0.62),
+        inset 0 0 26px rgba(195, 80, 60, 0.25);
+    }
+
+    /* Neon Sticky Theme 3: #378136 (Neon Forest) */
+    .sticky-note[data-glow="#378136"] {
+      background: linear-gradient(160deg, rgba(18, 42, 19, 0.94), rgba(9, 20, 10, 0.96));
+      border: 1.5px solid #57e054;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(87, 224, 84, 0.32),
+        inset 0 0 22px rgba(55, 129, 54, 0.18);
+    }
+    .sticky-note[data-glow="#378136"]::before {
+      background: #57e054;
+      box-shadow: 0 0 14px #57e054;
+    }
+    .sticky-note[data-glow="#378136"]:hover {
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.85),
+        0 0 38px rgba(87, 224, 84, 0.58),
+        inset 0 0 26px rgba(55, 129, 54, 0.25);
+    }
+
+    /* Neon Sticky Theme 4: #738576 (Neon Sage) */
+    .sticky-note[data-glow="#738576"] {
+      background: linear-gradient(160deg, rgba(30, 38, 32, 0.94), rgba(14, 18, 15, 0.96));
+      border: 1.5px solid #b2ccb6;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.78),
+        0 0 22px rgba(178, 204, 182, 0.28),
+        inset 0 0 20px rgba(115, 133, 118, 0.16);
+    }
+    .sticky-note[data-glow="#738576"]::before {
+      background: #b2ccb6;
+      box-shadow: 0 0 14px #b2ccb6;
+    }
+    .sticky-note[data-glow="#738576"]:hover {
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.85),
+        0 0 34px rgba(178, 204, 182, 0.5),
+        inset 0 0 24px rgba(115, 133, 118, 0.24);
+    }
+
+    .sticky-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .sticky-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .sticky-category-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .sticky-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      word-break: break-word;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
+    }
+
+    .delete-btn {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .delete-btn:hover {
+      background: var(--crimson-base);
+      border-color: var(--crimson-neon);
+      box-shadow: 0 0 14px var(--crimson-glow);
+      transform: scale(1.08);
+    }
+
+    .sticky-body {
+      font-size: 0.96rem;
+      color: #eef5f0;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 1.25rem;
+    }
+
+    .sticky-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 16, 13, 0.75);
+      border: 1px dashed rgba(67, 188, 101, 0.35);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--emerald-neon);
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TWEAKS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 1.5rem 1rem 3.5rem;
+      }
+      .composer-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .composer-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .add-note-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Deep Space Starfield Canvas -->
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <!-- Hard Industrial Tactical Grid Overlay -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- ======================================================================
+         HEADER & BRANDING
+         ====================================================================== -->
+    <header class="header">
+      <div class="badge-row">
+        <span class="status-dot"></span>
+        <span>NEON STICKY BOARD</span>
+      </div>
+
+      <h1 class="brand-title">
+        <span class="accent-ma">MA</span>
+        <span class="accent-slash">//</span>
+        <span>CUSTOMS</span>
+      </h1>
+
+      <p class="welcome-message">
+        Built for speed, <span>tuned for the street</span>
+      </p>
+
+      <div class="account-bar" aria-label="Rider Account Controls">
+        <span class="rider-badge">
+          RIDER: <strong id="current-rider-label">GUEST</strong>
+        </span>
+        <button type="button" id="open-signup-btn" class="account-btn">Sign Up</button>
+        <button type="button" id="open-login-btn" class="account-btn">Log In</button>
+        <button type="button" id="logout-btn" class="account-btn logout-btn" style="display: none;">Log Out</button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         RIDER LOGIN / SIGN UP MODAL
+         ====================================================================== -->
+    <div id="auth-modal-backdrop" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="auth-modal">
+        <div class="auth-modal-header">
+          <h2 id="auth-modal-title" class="auth-modal-title">Rider Garage Access</h2>
+          <button type="button" id="close-auth-btn" class="delete-btn" aria-label="Close login dialog">&times;</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">Log In</button>
+          <button type="button" id="tab-signup" class="auth-tab" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <p id="auth-hint" class="auth-hint">
+          Log in with your Rider Handle and PIN to load your personal neon sticky notes.
+        </p>
+
+        <form id="auth-form" novalidate>
+          <div class="auth-field-group">
+            <input
+              type="text"
+              id="auth-username"
+              class="input-field"
+              placeholder="Username (e.g. NightRider)"
+              maxlength="24"
+              autocomplete="username"
+              required
+            />
+            <input
+              type="password"
+              id="auth-pin"
+              class="input-field"
+              placeholder="4-digit PIN (e.g. 1234)"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="[0-9]{4}"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <div id="auth-error" class="note-error" style="margin-bottom: 0.85rem;"></div>
+
+          <button type="submit" id="auth-submit-btn" class="add-note-btn" style="width: 100%;">
+            Enter Garage
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         STICKY NOTE COMPOSER
+         ====================================================================== -->
+    <section class="note-composer" aria-label="Create a Neon Sticky Note">
+      <div class="composer-top-row">
+        <span class="composer-label">+ New Neon Sticky</span>
+        <div class="status-pills">
+          <span id="sync-status" class="sync-pill">LOCAL BACKUP MODE</span>
+          <span id="notes-counter" class="notes-count-pill">3 NOTES</span>
+        </div>
+      </div>
+
+      <form id="note-form" novalidate>
+        <div class="composer-row-2">
+          <input
+            type="text"
+            id="note-title"
+            class="input-field note-title-input"
+            placeholder="Title (optional)..."
+            maxlength="70"
+          />
+
+          <select id="note-category" class="input-field note-category-select" aria-label="Note Category">
+            <option value="General">General</option>
+            <option value="Bike Listing">Bike Listing</option>
+            <option value="Parts & Mods">Parts &amp; Mods</option>
+            <option value="Ride Plan">Ride Plan</option>
+          </select>
+        </div>
+
+        <textarea
+          id="note-body"
+          class="input-field note-textarea"
+          placeholder="Type your note here... (Ctrl + Enter to Add)"
+          maxlength="700"
+          required
+        ></textarea>
+
+        <div id="note-error" class="note-error">
+          Type a note first before clicking Add.
+        </div>
+
+        <div class="composer-footer">
+          <div class="glow-picker" role="radiogroup" aria-label="Neon Sticky Note Color">
+            <label class="glow-swatch" style="--swatch-color: #4eff80; --swatch-glow: rgba(78, 255, 128, 0.55);">
+              <input type="radio" name="stickyGlow" value="#43bc65" checked />
+              <span class="swatch-pill">
+                <span class="swatch-dot" style="background: #4eff80; color: #4eff80;"></span>
+                Neon Green
+              </span>
+            </label>
+
+            <label class="glow-swatch" style="--swatch-color: #ff6247; --swatch-glow: rgba(255, 98, 71, 0.55);">
+              <input type="radio" name="stickyGlow" value="#c3503c" />
+              <span class="swatch-pill">
+                <span class="swatch-dot" style="background: #ff6247; color: #ff6247;"></span>
+                Neon Coral
+              </span>
+            </label>
+
+            <label class="glow-swatch" style="--swatch-color: #57e054; --swatch-glow: rgba(87, 224, 84, 0.5);">
+              <input type="radio" name="stickyGlow" value="#378136" />
+              <span class="swatch-pill">
+                <span class="swatch-dot" style="background: #57e054; color: #57e054;"></span>
+                Forest Glow
+              </span>
+            </label>
+
+            <label class="glow-swatch" style="--swatch-color: #b2ccb6; --swatch-glow: rgba(178, 204, 182, 0.45);">
+              <input type="radio" name="stickyGlow" value="#738576" />
+              <span class="swatch-pill">
+                <span class="swatch-dot" style="background: #b2ccb6; color: #b2ccb6;"></span>
+                Sage Glow
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" id="add-note-btn" class="add-note-btn">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         NEON STICKY NOTES GRID
+         ====================================================================== -->
+    <section id="notes-grid" class="notes-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    /**
+     * ==========================================================================
+     * GOOGLE FORM & PUBLISHED GOOGLE SHEET CONFIGURATION
+     * Paste your Google Form /formResponse URL, Published CSV URL, and entry IDs
+     * below to enable persistent cloud saving and loading across devices.
+     * ==========================================================================
+     */
+    const GOOGLE_FORM_ACTION_URL = ""; // e.g. "https://docs.google.com/forms/d/e/1FAIpQLSc.../formResponse"
+    const GOOGLE_SHEET_CSV_URL = "";   // e.g. "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
+
+    const FORM_FIELDS = {
+      content: "entry.1111111111",   // Question 1: Note Content (Title + Body)
+      category: "entry.2222222222",  // Question 2: Note Category
+      rotation: "entry.3333333333",  // Question 3: Note Position / Rotation
+      color: "entry.4444444444"      // Question 4: Note Color
+    };
+
+    /**
+     * ==========================================================================
+     * MA customs — Neon Sticky Notes App
+     * Persistent Google Form (POST) + Google Sheet CSV (GET) with localStorage fallback.
+     * ==========================================================================
+     */
+    (function () {
+      "use strict";
+
+      const USERS_STORAGE_KEY = "ma_customs_riders_v1";
+      const SESSION_STORAGE_KEY = "ma_customs_active_rider_v1";
+      const NOTES_STORAGE_PREFIX = "ma_customs_neon_notes_";
+
+      const noteForm = document.getElementById("note-form");
+      const noteTitleInput = document.getElementById("note-title");
+      const noteCategorySelect = document.getElementById("note-category");
+      const noteBodyInput = document.getElementById("note-body");
+      const noteError = document.getElementById("note-error");
+      const notesGrid = document.getElementById("notes-grid");
+      const notesCounter = document.getElementById("notes-counter");
+      const syncStatus = document.getElementById("sync-status");
+
+      // Auth DOM elements
+      const currentRiderLabel = document.getElementById("current-rider-label");
+      const openSignupBtn = document.getElementById("open-signup-btn");
+      const openLoginBtn = document.getElementById("open-login-btn");
+      const logoutBtn = document.getElementById("logout-btn");
+      const authBackdrop = document.getElementById("auth-modal-backdrop");
+      const closeAuthBtn = document.getElementById("close-auth-btn");
+      const tabLogin = document.getElementById("tab-login");
+      const tabSignup = document.getElementById("tab-signup");
+      const authHint = document.getElementById("auth-hint");
+      const authForm = document.getElementById("auth-form");
+      const authUsernameInput = document.getElementById("auth-username");
+      const authPinInput = document.getElementById("auth-pin");
+      const authError = document.getElementById("auth-error");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+
+      let authMode = "login"; // "login" | "signup"
+      let currentUser = null; // null = Guest, or normalized lowercase handle string
+
+      const TILTS = ["-0.8deg", "0.7deg", "-0.5deg", "0.9deg", "0deg"];
+      const VALID_COLORS = new Set(["#43bc65", "#c3503c", "#378136", "#738576"]);
+      let noteSequence = 1;
+
+      const DEFAULT_NOTES = [];
+
+      let notes = [];
+
+      function isCloudConfigured() {
+        return Boolean(GOOGLE_FORM_ACTION_URL.trim() && GOOGLE_SHEET_CSV_URL.trim());
+      }
+
+      function updateSyncBadge(text, isSynced = false) {
+        syncStatus.textContent = text;
+        if (isSynced) {
+          syncStatus.style.color = "#4eff80";
+          syncStatus.style.borderColor = "rgba(78, 255, 128, 0.5)";
+        }
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement("div");
+        div.textContent = String(str ?? "");
+        return div.innerHTML;
+      }
+
+      function getTimestamp() {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, "0");
+        const m = String(now.getMinutes()).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      /* ========================================================================
+         RIDER AUTHENTICATION HELPERS
+         ======================================================================== */
+      function simpleHash(str) {
+        let hash = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0).toString(16);
+      }
+
+      function getRegisteredUsers() {
+        try {
+          const raw = localStorage.getItem(USERS_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveRegisteredUsers(usersMap) {
+        try {
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersMap));
+        } catch (err) {
+          console.warn("Unable to save rider accounts:", err);
+        }
+      }
+
+      function getUserStorageKey() {
+        return NOTES_STORAGE_PREFIX + (currentUser ? currentUser : "guest");
+      }
+
+      function updateAccountUI() {
+        const composerSection = document.querySelector(".note-composer");
+        const addBtn = document.getElementById("add-note-btn");
+
+        if (currentUser) {
+          const users = getRegisteredUsers();
+          const displayHandle = users[currentUser]?.displayName || currentUser.toUpperCase();
+          currentRiderLabel.textContent = displayHandle;
+          openSignupBtn.style.display = "none";
+          openLoginBtn.style.display = "none";
+          logoutBtn.style.display = "inline-block";
+          if (composerSection) composerSection.style.opacity = "1";
+          if (addBtn) {
+            addBtn.disabled = false;
+            addBtn.textContent = "Add";
+          }
+          noteTitleInput.disabled = false;
+          noteCategorySelect.disabled = false;
+          noteBodyInput.disabled = false;
+          noteBodyInput.placeholder = "Type your note here... (Ctrl + Enter to Add)";
+        } else {
+          currentRiderLabel.textContent = "GUEST (VIEW ONLY)";
+          openSignupBtn.style.display = "inline-block";
+          openLoginBtn.style.display = "inline-block";
+          logoutBtn.style.display = "none";
+          if (composerSection) composerSection.style.opacity = "0.65";
+          if (addBtn) {
+            addBtn.disabled = true;
+            addBtn.textContent = "Owner Only";
+          }
+          noteTitleInput.disabled = true;
+          noteCategorySelect.disabled = true;
+          noteBodyInput.disabled = true;
+          noteBodyInput.placeholder = "Log in or Sign up to add sticky notes...";
+        }
+      }
+
+      function openAuthModal(mode = "login") {
+        setAuthMode(mode);
+        authError.classList.remove("visible");
+        authUsernameInput.value = "";
+        authPinInput.value = "";
+        authBackdrop.classList.add("open");
+        authUsernameInput.focus();
+      }
+
+      function closeAuthModal() {
+        authBackdrop.classList.remove("open");
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        authError.classList.remove("visible");
+        if (mode === "login") {
+          tabLogin.classList.add("active");
+          tabLogin.setAttribute("aria-selected", "true");
+          tabSignup.classList.remove("active");
+          tabSignup.setAttribute("aria-selected", "false");
+          authHint.textContent = "Log in with your Rider Handle and PIN to load your personal neon sticky notes.";
+          authSubmitBtn.textContent = "Enter Garage";
+        } else {
+          tabSignup.classList.add("active");
+          tabSignup.setAttribute("aria-selected", "true");
+          tabLogin.classList.remove("active");
+          tabLogin.setAttribute("aria-selected", "false");
+          authHint.textContent = "Create a Rider Handle and PIN so your neon sticky notes stay saved to your account.";
+          authSubmitBtn.textContent = "Create Rider Account";
+        }
+      }
+
+      async function handleAuthSubmit(event) {
+        event.preventDefault();
+        const rawHandle = authUsernameInput.value.trim();
+        const normalized = rawHandle.toLowerCase().replace(/[^a-z0-9_-]/g, "");
+        const pin = authPinInput.value.trim();
+
+        if (normalized.length < 2) {
+          authError.textContent = "Enter a username (at least 2 letters or numbers).";
+          authError.classList.add("visible");
+          authUsernameInput.focus();
+          return;
+        }
+
+        if (!/^\d{4}$/.test(pin)) {
+          authError.textContent = "Please enter a 4-digit numeric PIN (e.g. 1234).";
+          authError.classList.add("visible");
+          authPinInput.focus();
+          return;
+        }
+
+        const users = getRegisteredUsers();
+        const pinHash = simpleHash(normalized + ":" + pin);
+
+        if (authMode === "signup") {
+          if (users[normalized]) {
+            authError.textContent = "That username already exists. Click Log In or pick another.";
+            authError.classList.add("visible");
+            return;
+          }
+          users[normalized] = {
+            displayName: rawHandle,
+            pinHash,
+            createdAt: new Date().toISOString()
+          };
+          saveRegisteredUsers(users);
+        } else {
+          if (!users[normalized] || users[normalized].pinHash !== pinHash) {
+            authError.textContent = "Invalid username or 4-digit PIN. Need an account? Click Sign Up.";
+            authError.classList.add("visible");
+            return;
+          }
+        }
+
+        currentUser = normalized;
+        try {
+          localStorage.setItem(SESSION_STORAGE_KEY, currentUser);
+        } catch (err) {}
+
+        updateAccountUI();
+        closeAuthModal();
+        await loadNotesFromGoogleSheet();
+      }
+
+      async function handleLogout() {
+        currentUser = null;
+        try {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (err) {}
+        updateAccountUI();
+        await loadNotesFromGoogleSheet();
+      }
+
+      function saveToLocalStorage() {
+        try {
+          localStorage.setItem(getUserStorageKey(), JSON.stringify(notes));
+        } catch (err) {
+          console.warn("Unable to write to localStorage:", err);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(getUserStorageKey());
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : null;
+        } catch (err) {
+          console.warn("Unable to read from localStorage:", err);
+          return null;
+        }
+      }
+
+      /**
+       * Splits stored "[rider] Title :: Body" content back into owner, title, and body fields.
+       */
+      function unpackNoteContent(rawContent) {
+        let working = rawContent.trim();
+        let owner = "guest";
+
+        const ownerMatch = working.match(/^\[([a-z0-9_-]+)\]\s*(.*)$/i);
+        if (ownerMatch) {
+          owner = ownerMatch[1].toLowerCase();
+          working = ownerMatch[2].trim();
+        }
+
+        const separator = " :: ";
+        const idx = working.indexOf(separator);
+        if (idx !== -1) {
+          return {
+            owner,
+            title: working.slice(0, idx).trim(),
+            body: working.slice(idx + separator.length).trim()
+          };
+        }
+        return { owner, title: "", body: working };
+      }
+
+      /**
+       * Loads saved notes from the Published Google Sheet CSV on page open.
+       * Filters notes to match the currently logged-in Rider Handle.
+       */
+      async function loadNotesFromGoogleSheet() {
+        const activeOwner = currentUser || "guest";
+
+        if (!GOOGLE_SHEET_CSV_URL.trim()) {
+          const cached = loadFromLocalStorage();
+          notes = cached !== null ? cached : [];
+          noteSequence = notes.length + 1;
+          updateSyncBadge(currentUser ? "PERSONAL LOCAL VAULT" : "VIEW ONLY (GUEST)", Boolean(currentUser));
+          renderNotes();
+          return;
+        }
+
+        updateSyncBadge("LOADING SHEET...", false);
+
+        try {
+          const cacheBusterUrl =
+            GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+          const response = await fetch(cacheBusterUrl);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          const csvText = await response.text();
+          const rows = parseCSV(csvText);
+
+          // Skip row 0 (column headers) and column 0 (Google's Timestamp)
+          const loadedNotes = [];
+          for (let r = 1; r < rows.length; r++) {
+            const cols = rows[r];
+            const rawTimestamp = cols[0] || "";
+            const rawContent = cols[1] || ""; // Data 1: note content
+            const category = cols[2] || "General"; // Data 2: note category
+            const rawRotation = cols[3] || TILTS[r % TILTS.length]; // Data 3: note position/rotation
+            const rawColor = (cols[4] || "#43bc65").toLowerCase(); // Data 4: note color
+
+            if (!rawContent) continue;
+
+            const { owner, title, body } = unpackNoteContent(rawContent);
+            if (owner !== activeOwner) continue;
+
+            const glow = VALID_COLORS.has(rawColor) ? rawColor : "#43bc65";
+            const cssTiltMatch = rawRotation.match(/-?\d+(\.\d+)?deg/);
+            const tilt = cssTiltMatch ? cssTiltMatch[0] : TILTS[r % TILTS.length];
+            const shortTime = rawTimestamp.includes(" ")
+              ? rawTimestamp.split(" ")[1].slice(0, 5)
+              : rawTimestamp || "SHEET";
+
+            loadedNotes.unshift({
+              id: `NOTE-${String(r).padStart(2, "0")}`,
+              title,
+              category,
+              body,
+              glow,
+              tilt,
+              time: shortTime
+            });
+          }
+
+          notes = loadedNotes;
+          noteSequence = notes.length + 1;
+          saveToLocalStorage();
+          updateSyncBadge(currentUser ? "PERSONAL SHEET SYNCED" : "SHEET SYNCED", true);
+          renderNotes();
+        } catch (err) {
+          console.error("Failed to fetch Google Sheet CSV, using local backup:", err);
+          const cached = loadFromLocalStorage();
+          notes = cached !== null ? cached : (currentUser ? [] : [...DEFAULT_NOTES]);
+          noteSequence = notes.length + 1;
+          updateSyncBadge("OFFLINE BACKUP", false);
+          renderNotes();
+        }
+      }
+
+      /**
+       * Submits a new sticky note to Google Forms tagged with the active Rider Handle.
+       */
+      async function submitNoteToGoogleForm(noteItem) {
+        saveToLocalStorage();
+
+        if (!GOOGLE_FORM_ACTION_URL.trim()) {
+          return;
+        }
+
+        const ownerTag = `[${currentUser || "guest"}] `;
+        const packedContent = ownerTag + (noteItem.title
+          ? `${noteItem.title} :: ${noteItem.body}`
+          : noteItem.body);
+
+        const payload = new URLSearchParams();
+        payload.append(FORM_FIELDS.content, packedContent);
+        payload.append(FORM_FIELDS.category, noteItem.category);
+        payload.append(FORM_FIELDS.rotation, noteItem.tilt);
+        payload.append(FORM_FIELDS.color, noteItem.glow);
+
+        try {
+          updateSyncBadge("SAVING TO SHEET...", false);
+          await fetch(GOOGLE_FORM_ACTION_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: payload.toString()
+          });
+          updateSyncBadge("SAVED TO SHEET", true);
+        } catch (err) {
+          console.error("Google Form POST failed; note preserved in localStorage:", err);
+          updateSyncBadge("SAVED LOCALLY", false);
+        }
+      }
+
+      function renderNotes() {
+        notesCounter.textContent = `${notes.length} ${notes.length === 1 ? "NOTE" : "NOTES"}`;
+
+        if (notes.length === 0) {
+          notesGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>No Neon Sticky Notes Yet</h3>
+              <p>${currentUser ? "Type a note above and click <strong>Add</strong> to pop up your first glowing sticky note." : "Only the logged-in owner can add sticky notes. Click <strong>Log In</strong> or <strong>Sign Up</strong> above."}</p>
+            </div>
+          `;
+          return;
+        }
+
+        notesGrid.innerHTML = notes
+          .map((note) => {
+            const titleText = note.title ? escapeHTML(note.title) : "Sticky Note";
+            const categoryText = note.category ? escapeHTML(note.category) : "General";
+            const deleteBtnHtml = currentUser
+              ? `<button
+                      type="button"
+                      class="delete-btn"
+                      data-delete-id="${escapeHTML(note.id)}"
+                      title="Remove sticky note"
+                      aria-label="Remove ${titleText}"
+                    >&times;</button>`
+              : "";
+            return `
+              <article
+                class="sticky-note"
+                data-glow="${escapeHTML(note.glow)}"
+                style="--tilt: ${escapeHTML(note.tilt)}; transform: rotate(${escapeHTML(note.tilt)});"
+              >
+                <div>
+                  <div class="sticky-header">
+                    <div class="sticky-title-group">
+                      <span class="sticky-category-badge">${categoryText}</span>
+                      <h2 class="sticky-title">${titleText}</h2>
+                    </div>
+                    ${deleteBtnHtml}
+                  </div>
+                  <p class="sticky-body">${escapeHTML(note.body)}</p>
+                </div>
+                <div class="sticky-footer">
+                  <span>${escapeHTML(note.id)}</span>
+                  <span>${escapeHTML(note.time)}</span>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      async function handleAddNote(event) {
+        event.preventDefault();
+
+        if (!currentUser) {
+          noteError.textContent = "Only the logged-in owner can add sticky notes. Please Log In or Sign Up first.";
+          noteError.classList.add("visible");
+          openAuthModal("login");
+          return;
+        }
+
+        const title = noteTitleInput.value.trim();
+        const category = noteCategorySelect.value;
+        const body = noteBodyInput.value.trim();
+        const checkedGlow = noteForm.querySelector('input[name="stickyGlow"]:checked');
+        const glow = checkedGlow ? checkedGlow.value : "#43bc65";
+
+        if (!body) {
+          noteError.classList.add("visible");
+          noteBodyInput.focus();
+          return;
+        }
+
+        noteError.classList.remove("visible");
+
+        const idNum = String(noteSequence++).padStart(2, "0");
+        const tilt = `slot-${notes.length + 1} / ${TILTS[notes.length % TILTS.length]}`;
+        const cssRotation = TILTS[notes.length % TILTS.length];
+
+        const newNote = {
+          id: `NOTE-${idNum}`,
+          title,
+          category,
+          body,
+          glow,
+          tilt: cssRotation,
+          positionRotation: tilt,
+          time: getTimestamp()
+        };
+
+        notes.unshift(newNote);
+
+        noteTitleInput.value = "";
+        noteBodyInput.value = "";
+        renderNotes();
+        noteBodyInput.focus();
+
+        // Persist to Google Form + localStorage fallback
+        await submitNoteToGoogleForm({
+          ...newNote,
+          tilt: newNote.positionRotation
+        });
+      }
+
+      noteForm.addEventListener("submit", handleAddNote);
+
+      noteBodyInput.addEventListener("keydown", (event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          handleAddNote(event);
+        }
+      });
+
+      notesGrid.addEventListener("click", (event) => {
+        if (!currentUser) return;
+        const btn = event.target.closest("[data-delete-id]");
+        if (!btn) return;
+        const targetId = btn.getAttribute("data-delete-id");
+        notes = notes.filter((n) => n.id !== targetId);
+        saveToLocalStorage();
+        renderNotes();
+      });
+
+      // Auth event listeners
+      openSignupBtn.addEventListener("click", () => openAuthModal("signup"));
+      openLoginBtn.addEventListener("click", () => openAuthModal("login"));
+      closeAuthBtn.addEventListener("click", closeAuthModal);
+      authBackdrop.addEventListener("click", (event) => {
+        if (event.target === authBackdrop) closeAuthModal();
+      });
+      tabLogin.addEventListener("click", () => setAuthMode("login"));
+      tabSignup.addEventListener("click", () => setAuthMode("signup"));
+      authForm.addEventListener("submit", handleAuthSubmit);
+      logoutBtn.addEventListener("click", handleLogout);
+
+      // Restore active rider session if logged in previously
+      try {
+        const savedRider = localStorage.getItem(SESSION_STORAGE_KEY);
+        const users = getRegisteredUsers();
+        if (savedRider && users[savedRider]) {
+          currentUser = savedRider;
+        }
+      } catch (err) {}
+
+      updateAccountUI();
+
+      // Initialize: load from Google Sheet CSV (or localStorage fallback)
+      loadNotesFromGoogleSheet();
+
+      /**
+       * ==========================================================================
+       * DEEP SPACE STARFIELD BACKGROUND (PURE HTML5 CANVAS)
+       * ==========================================================================
+       */
+      const canvas = document.getElementById("space-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+      let width = 0;
+      let height = 0;
+
+      const starPalette = [
+        "rgba(255, 255, 255, 0.75)",
+        "rgba(178, 204, 182, 0.55)",
+        "rgba(78, 255, 128, 0.75)",
+        "rgba(255, 98, 71, 0.7)"
+      ];
+
+      function initSpace() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+
+        const count = Math.min(130, Math.floor((width * height) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.5 + 0.4,
+          speedY: Math.random() * 0.22 + 0.05,
+          speedX: (Math.random() - 0.5) * 0.08,
+          color: starPalette[Math.floor(Math.random() * starPalette.length)],
+          alpha: Math.random() * 0.6 + 0.3,
+          twinkleSpeed: Math.random() * 0.02 + 0.005
+        }));
+      }
+
+      function animateSpace() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.y -= s.speedY;
+          s.x += s.speedX;
+          s.alpha += s.twinkleSpeed;
+
+          if (s.alpha > 1 || s.alpha < 0.2) {
+            s.twinkleSpeed *= -1;
+          }
+
+          if (s.y < -5) {
+            s.y = height + 5;
+            s.x = Math.random() * width;
+          }
+          if (s.x < -5) s.x = width + 5;
+          if (s.x > width + 5) s.x = -5;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = Math.max(0.15, Math.min(1, s.alpha));
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animateSpace);
+      }
+
+      window.addEventListener("resize", initSpace);
+      initSpace();
+      animateSpace();
+    })();
+  </script>
+</body>
+</html>
