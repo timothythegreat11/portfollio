@@ -49,7 +49,7 @@
   <canvas id="bgCanvas"></canvas>
 
   <!-- Top Navigation Header -->
-  <header class="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+  <header class="relative z-10 w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
     <a href="index.html" class="crystal-panel rounded-2xl px-4 py-2.5 flex items-center gap-3.5 no-underline group">
       <div class="w-11 h-11 rounded-xl flex items-center justify-center font-black text-xl text-white shadow-lg transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"
            style="background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #ec4899 100%);">T</div>
@@ -59,15 +59,16 @@
       </div>
     </a>
 
-    <nav class="crystal-panel rounded-2xl p-1.5 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+    <nav class="crystal-panel rounded-2xl p-1.5 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-extrabold">
       <a href="sim1.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-blue-600 hover:text-white transition no-underline">sim1</a>
       <a href="sim2.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-purple-600 hover:text-white transition no-underline">sim2</a>
       <a href="game1.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-emerald-500 hover:text-white transition no-underline">game1</a>
       <button type="button" onclick="loadNotesPreview()" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-[#43bc65] hover:text-white transition cursor-pointer">notes</button>
+      <a href="data.html" class="px-4 py-2 rounded-xl text-slate-800 hover:bg-amber-500 hover:text-white transition no-underline">data</a>
     </nav>
   </header>
 
-  <main class="relative z-10 w-full max-w-6xl mx-auto my-8 sm:my-10 flex flex-col gap-8">
+  <main class="relative z-10 w-full max-w-7xl mx-auto my-8 sm:my-10 flex flex-col gap-8">
 
     <!-- Hero Banner -->
     <section class="crystal-panel rounded-3xl p-7 sm:p-10">
@@ -82,15 +83,15 @@
       </div>
       <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 leading-[1.06]">Timothy's Home Page</h1>
       <p class="text-sm sm:text-base text-slate-700 font-medium mt-3.5 max-w-2xl leading-relaxed">
-        Welcome! Open <strong class="text-blue-700 font-extrabold">sim1</strong>, <strong class="text-purple-700 font-extrabold">sim2</strong>, <strong class="text-emerald-700 font-extrabold">game1</strong>, or <strong class="text-[#2f8f4b] font-extrabold">notes</strong> full-screen below, or test them directly in the live preview dock.
+        Welcome! Open <strong class="text-blue-700 font-extrabold">sim1</strong>, <strong class="text-purple-700 font-extrabold">sim2</strong>, <strong class="text-emerald-700 font-extrabold">game1</strong>, <strong class="text-[#2f8f4b] font-extrabold">notes</strong>, or <strong class="text-amber-600 font-extrabold">data</strong> full-screen below, or test them directly in the live preview dock.
       </p>
     </section>
 
-    <!-- 4 Site Cards: sim1, sim2, game1, notes -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- 5 Site Cards: sim1, sim2, game1, notes, data -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
 
       <!-- sim1 -->
-      <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="crystal-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
             <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
@@ -99,21 +100,21 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l3-7 4 14 3-7h4" />
               </svg>
             </div>
-            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-blue-600/10 border border-blue-600/30 text-blue-700">sim1.html</span>
+            <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-600/10 border border-blue-600/30 text-blue-700">sim1.html</span>
           </div>
           <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-blue-600">Simulation 01</span>
-          <h2 class="text-3xl font-black text-slate-900 mt-1 tracking-tight">sim1</h2>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 tracking-tight">sim1</h2>
           <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">Interactive simulation site 1. Open full screen or load it inside the live preview dock below.</p>
         </div>
-        <div class="mt-7 pt-5 border-t border-slate-900/10 flex items-center gap-2.5">
-          <a href="sim1.html" class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
-             style="background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);">Launch sim1</a>
-          <button type="button" onclick="loadPreview('sim1.html', 'sim1')" class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-blue-600 hover:text-blue-600 transition cursor-pointer">Preview</button>
+        <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center gap-2">
+          <a href="sim1.html" class="flex-1 py-3 px-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);">Launch</a>
+          <button type="button" onclick="loadPreview('sim1.html', 'sim1')" class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-blue-600 hover:text-blue-600 transition cursor-pointer">Preview</button>
         </div>
       </article>
 
       <!-- sim2 -->
-      <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="crystal-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
             <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
@@ -123,21 +124,21 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
               </svg>
             </div>
-            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-purple-600/10 border border-purple-600/30 text-purple-700">sim2.html</span>
+            <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-purple-600/10 border border-purple-600/30 text-purple-700">sim2.html</span>
           </div>
           <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-purple-600">Simulation 02</span>
-          <h2 class="text-3xl font-black text-slate-900 mt-1 tracking-tight">sim2</h2>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 tracking-tight">sim2</h2>
           <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">Interactive simulation site 2. Launch in a dedicated browser window or preview directly on this page.</p>
         </div>
-        <div class="mt-7 pt-5 border-t border-slate-900/10 flex items-center gap-2.5">
-          <a href="sim2.html" class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
-             style="background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);">Launch sim2</a>
-          <button type="button" onclick="loadPreview('sim2.html', 'sim2')" class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-purple-600 hover:text-purple-600 transition cursor-pointer">Preview</button>
+        <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center gap-2">
+          <a href="sim2.html" class="flex-1 py-3 px-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);">Launch</a>
+          <button type="button" onclick="loadPreview('sim2.html', 'sim2')" class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-purple-600 hover:text-purple-600 transition cursor-pointer">Preview</button>
         </div>
       </article>
 
       <!-- game1 -->
-      <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="crystal-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
             <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
@@ -147,21 +148,21 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-600/10 border border-emerald-600/30 text-emerald-700">game1.html</span>
+            <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-600/10 border border-emerald-600/30 text-emerald-700">game1.html</span>
           </div>
-          <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Arcade Side-Scroller</span>
-          <h2 class="text-3xl font-black text-slate-900 mt-1 tracking-tight">game1</h2>
+          <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-emerald-600">Arcade Game</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 tracking-tight">game1</h2>
           <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">Kinetic glass arcade game with fullscreen mode, exit controls, Plasma Rings, and score multipliers.</p>
         </div>
-        <div class="mt-7 pt-5 border-t border-slate-900/10 flex items-center gap-2.5">
-          <a href="game1.html" class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
-             style="background: linear-gradient(135deg, #059669 0%, #0891b2 100%);">Play game1</a>
-          <button type="button" onclick="loadPreview('game1.html', 'game1')" class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-emerald-600 hover:text-emerald-600 transition cursor-pointer">Preview</button>
+        <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center gap-2">
+          <a href="game1.html" class="flex-1 py-3 px-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(135deg, #059669 0%, #0891b2 100%);">Play</a>
+          <button type="button" onclick="loadPreview('game1.html', 'game1')" class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-emerald-600 hover:text-emerald-600 transition cursor-pointer">Preview</button>
         </div>
       </article>
 
       <!-- notes (embedded MA customs — Neon Sticky Notes) -->
-      <article class="crystal-panel site-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+      <article class="crystal-panel site-card rounded-3xl p-6 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-6">
             <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-[#4eff80] shadow-lg border border-[#4eff80]/50"
@@ -172,16 +173,40 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 21v-4a1 1 0 011-1h4" />
               </svg>
             </div>
-            <span class="mono text-xs font-extrabold px-3 py-1 rounded-lg bg-[#43bc65]/15 border border-[#43bc65]/40 text-[#227a3c]">Built-in</span>
+            <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#43bc65]/15 border border-[#43bc65]/40 text-[#227a3c]">Built-in</span>
           </div>
           <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-[#2b8f48]">MA // Customs</span>
-          <h2 class="text-3xl font-black text-slate-900 mt-1 tracking-tight">notes</h2>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 tracking-tight">notes</h2>
           <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">Neon sticky notes board with rider login, custom glow colors, categories, and persistent saving.</p>
         </div>
-        <div class="mt-7 pt-5 border-t border-slate-900/10 flex items-center gap-2.5">
-          <button type="button" onclick="openNotesFullPage()" class="flex-1 py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white shadow-md transition hover:brightness-110 active:translate-y-0.5 cursor-pointer"
-                  style="background: linear-gradient(135deg, #378136 0%, #43bc65 100%);">Open notes</button>
-          <button type="button" onclick="loadNotesPreview()" class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-[#43bc65] hover:text-[#2b8f48] transition cursor-pointer">Preview</button>
+        <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center gap-2">
+          <button type="button" onclick="openNotesFullPage()" class="flex-1 py-3 px-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white shadow-md transition hover:brightness-110 active:translate-y-0.5 cursor-pointer"
+                  style="background: linear-gradient(135deg, #378136 0%, #43bc65 100%);">Open</button>
+          <button type="button" onclick="loadNotesPreview()" class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-[#43bc65] hover:text-[#2b8f48] transition cursor-pointer">Preview</button>
+        </div>
+      </article>
+
+      <!-- data (linked to local file data.html) -->
+      <article class="crystal-panel site-card rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="badge-float w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
+                 style="animation-delay: 1.6s; background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 6v12M16 6v12" />
+              </svg>
+            </div>
+            <span class="mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-700">data.html</span>
+          </div>
+          <span class="mono text-[11px] font-extrabold uppercase tracking-widest text-amber-600">Local File</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-1 tracking-tight">data</h2>
+          <p class="text-sm text-slate-600 font-medium mt-2.5 leading-relaxed">Open your local data.html page full screen or load it directly inside the live preview dock.</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-900/10 flex items-center gap-2">
+          <a href="data.html" class="flex-1 py-3 px-3 rounded-xl font-extrabold text-xs uppercase tracking-wider text-center text-white no-underline shadow-md transition hover:brightness-110 active:translate-y-0.5"
+             style="background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);">Open</a>
+          <button type="button" onclick="loadPreview('data.html', 'data')" class="px-3.5 py-3 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 hover:border-amber-500 hover:text-amber-600 transition cursor-pointer">Preview</button>
         </div>
       </article>
 
@@ -199,6 +224,7 @@
           <button type="button" onclick="loadPreview('sim2.html', 'sim2')" class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-purple-700 hover:bg-purple-50 transition cursor-pointer">sim2</button>
           <button type="button" onclick="loadPreview('game1.html', 'game1')" class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-emerald-700 hover:bg-emerald-50 transition cursor-pointer">game1</button>
           <button type="button" onclick="loadNotesPreview()" class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-[#2b8f48] hover:bg-green-50 transition cursor-pointer">notes</button>
+          <button type="button" onclick="loadPreview('data.html', 'data')" class="mono px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold text-amber-700 hover:bg-amber-50 transition cursor-pointer">data</button>
           <a id="dockOpenFull" href="game1.html" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-xs font-bold text-white hover:bg-slate-800 transition no-underline">Open Full Page ↗</a>
         </div>
       </div>
@@ -209,9 +235,9 @@
 
   </main>
 
-  <footer class="relative z-10 w-full max-w-6xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-900/80 mono">
+  <footer class="relative z-10 w-full max-w-7xl mx-auto pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-900/80 mono">
     <span>Timothy's Home Page</span>
-    <span>sim1 • sim2 • game1 • notes</span>
+    <span>sim1 • sim2 • game1 • notes • data</span>
   </footer>
 
   <!-- Exact Embedded MA customs — Neon Sticky Notes Source -->
@@ -289,4 +315,328 @@
     .auth-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
     .auth-modal-title { font-family: var(--font-mono); font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--emerald-neon); }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.1rem; }
-    .auth-tab { padding: 0.52rem; border-radius: var(--radius-md); background: var(--input-bg); border: 1px solid rgba(115
+    .auth-tab { padding: 0.52rem; border-radius: var(--radius-md); background: var(--input-bg); border: 1px solid rgba(115, 133, 118, 0.28); color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+    .auth-tab.active { border-color: var(--emerald-neon); color: #fff; background: rgba(67, 188, 101, 0.18); box-shadow: 0 0 14px rgba(78, 255, 128, 0.25); }
+    .auth-field-group { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+    .auth-hint { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.95rem; line-height: 1.45; }
+    .note-composer { max-width: 760px; margin: 0 auto 2rem; padding: 1.35rem; border-radius: var(--radius-lg); background: rgba(11, 16, 13, 0.92); backdrop-filter: blur(12px); border: 1px solid rgba(67, 188, 101, 0.42); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82), 0 0 28px rgba(67, 188, 101, 0.16); }
+    .composer-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .composer-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald-neon); }
+    .status-pills { display: flex; align-items: center; gap: 0.5rem; }
+    .sync-pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--emerald-neon); background: rgba(67, 188, 101, 0.14); border: 1px solid rgba(67, 188, 101, 0.35); padding: 0.28rem 0.7rem; border-radius: 999px; }
+    .notes-count-pill { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--sage-neon); background: rgba(115, 133, 118, 0.14); border: 1px solid rgba(115, 133, 118, 0.3); padding: 0.28rem 0.75rem; border-radius: 999px; }
+    .composer-row-2 { display: grid; grid-template-columns: 1fr 190px; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .input-field { width: 100%; background: var(--input-bg); border: 1px solid rgba(115, 133, 118, 0.32); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.96rem; padding: 0.78rem 0.95rem; outline: none; }
+    .input-field:focus { border-color: var(--emerald-neon); box-shadow: 0 0 0 3px rgba(67, 188, 101, 0.18); }
+    .note-category-select { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--emerald-neon); cursor: pointer; }
+    .note-textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+    .composer-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.9rem; margin-top: 1rem; }
+    .glow-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; }
+    .glow-swatch { position: relative; }
+    .glow-swatch input { position: absolute; opacity: 0; pointer-events: none; }
+    .swatch-pill { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.48rem 0.78rem; border-radius: var(--radius-md); background: var(--input-bg); border: 1px solid rgba(115, 133, 118, 0.28); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); cursor: pointer; }
+    .swatch-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 8px currentColor; }
+    .glow-swatch input:checked + .swatch-pill { color: #fff; border-color: var(--swatch-color); background: rgba(255, 255, 255, 0.05); box-shadow: 0 0 16px var(--swatch-glow); }
+    .add-note-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.78rem 1.75rem; border-radius: var(--radius-md); border: 1px solid var(--emerald-neon); background: linear-gradient(135deg, var(--forest-base), var(--emerald-base)); color: #030804; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 22px rgba(67, 188, 101, 0.45); }
+    .add-note-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .note-error { display: none; margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-radius: var(--radius-md); background: rgba(195, 80, 60, 0.18); border: 1px solid var(--crimson-neon); color: #ffb8ac; font-family: var(--font-mono); font-size: 0.78rem; }
+    .note-error.visible { display: block; }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 1.5rem; align-items: stretch; }
+    .sticky-note { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 225px; padding: 1.45rem 1.35rem 1.15rem; border-radius: 4px 16px 16px 16px; transition: transform 0.24s ease, box-shadow 0.24s ease; overflow: hidden; }
+    .sticky-note::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 64px; height: 5px; border-radius: 0 0 6px 6px; }
+    .sticky-note[data-glow="#43bc65"] { background: linear-gradient(160deg, rgba(20, 48, 30, 0.94), rgba(10, 22, 15, 0.96)); border: 1.5px solid #4eff80; box-shadow: 0 14px 30px rgba(0,0,0,0.78), 0 0 24px rgba(78,255,128,0.34); }
+    .sticky-note[data-glow="#43bc65"]::before { background: #4eff80; box-shadow: 0 0 14px #4eff80; }
+    .sticky-note[data-glow="#c3503c"] { background: linear-gradient(160deg, rgba(52, 22, 18, 0.94), rgba(24, 10, 9, 0.96)); border: 1.5px solid #ff6247; box-shadow: 0 14px 30px rgba(0,0,0,0.78), 0 0 24px rgba(255,98,71,0.34); }
+    .sticky-note[data-glow="#c3503c"]::before { background: #ff6247; box-shadow: 0 0 14px #ff6247; }
+    .sticky-note[data-glow="#378136"] { background: linear-gradient(160deg, rgba(18, 42, 19, 0.94), rgba(9, 20, 10, 0.96)); border: 1.5px solid #57e054; box-shadow: 0 14px 30px rgba(0,0,0,0.78), 0 0 24px rgba(87,224,84,0.32); }
+    .sticky-note[data-glow="#378136"]::before { background: #57e054; box-shadow: 0 0 14px #57e054; }
+    .sticky-note[data-glow="#738576"] { background: linear-gradient(160deg, rgba(30, 38, 32, 0.94), rgba(14, 18, 15, 0.96)); border: 1.5px solid #b2ccb6; box-shadow: 0 14px 30px rgba(0,0,0,0.78), 0 0 22px rgba(178,204,182,0.28); }
+    .sticky-note[data-glow="#738576"]::before { background: #b2ccb6; box-shadow: 0 0 14px #b2ccb6; }
+    .sticky-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.65rem; }
+    .sticky-category-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.16rem 0.52rem; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #fff; }
+    .sticky-title { font-size: 1.12rem; font-weight: 800; color: #fff; margin-top: 0.3rem; }
+    .delete-btn { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.22); color: #fff; width: 28px; height: 28px; border-radius: var(--radius-sm); cursor: pointer; font-family: var(--font-mono); font-size: 1rem; font-weight: 700; }
+    .delete-btn:hover { background: var(--crimson-base); border-color: var(--crimson-neon); }
+    .sticky-body { font-size: 0.96rem; color: #eef5f0; line-height: 1.6; white-space: pre-wrap; margin-bottom: 1.25rem; }
+    .sticky-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 0.7rem; border-top: 1px solid rgba(255,255,255,0.12); font-family: var(--font-mono); font-size: 0.7rem; color: rgba(255,255,255,0.62); }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 3.5rem 1.5rem; border-radius: var(--radius-lg); background: rgba(11, 16, 13, 0.75); border: 1px dashed rgba(67, 188, 101, 0.35); color: var(--text-muted); }
+    .empty-state h3 { color: var(--emerald-neon); font-family: var(--font-mono); font-size: 1.02rem; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    @media (max-width: 640px) { .composer-row-2, .notes-grid { grid-template-columns: 1fr; } .add-note-btn { width: 100%; } }
+  </style>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="header">
+      <div class="badge-row"><span class="status-dot"></span><span>NEON STICKY BOARD</span></div>
+      <h1 class="brand-title"><span class="accent-ma">MA</span><span class="accent-slash">//</span><span>CUSTOMS</span></h1>
+      <p class="welcome-message">Built for speed, <span>tuned for the street</span></p>
+      <div class="account-bar">
+        <span class="rider-badge">RIDER: <strong id="current-rider-label">GUEST</strong></span>
+        <button type="button" id="open-signup-btn" class="account-btn">Sign Up</button>
+        <button type="button" id="open-login-btn" class="account-btn">Log In</button>
+        <button type="button" id="logout-btn" class="account-btn logout-btn" style="display: none;">Log Out</button>
+      </div>
+    </header>
+    <div id="auth-modal-backdrop" class="auth-modal-backdrop" role="dialog" aria-modal="true">
+      <div class="auth-modal">
+        <div class="auth-modal-header">
+          <h2 class="auth-modal-title">Rider Garage Access</h2>
+          <button type="button" id="close-auth-btn" class="delete-btn">&times;</button>
+        </div>
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="auth-tab active">Log In</button>
+          <button type="button" id="tab-signup" class="auth-tab">Create Account</button>
+        </div>
+        <p id="auth-hint" class="auth-hint">Log in with your Rider Handle and PIN to load your personal neon sticky notes.</p>
+        <form id="auth-form" novalidate>
+          <div class="auth-field-group">
+            <input type="text" id="auth-username" class="input-field" placeholder="Username (e.g. NightRider)" maxlength="24" required />
+            <input type="password" id="auth-pin" class="input-field" placeholder="4-digit PIN (e.g. 1234)" maxlength="4" inputmode="numeric" required />
+          </div>
+          <div id="auth-error" class="note-error" style="margin-bottom: 0.85rem;"></div>
+          <button type="submit" id="auth-submit-btn" class="add-note-btn" style="width: 100%;">Enter Garage</button>
+        </form>
+      </div>
+    </div>
+    <section class="note-composer">
+      <div class="composer-top-row">
+        <span class="composer-label">+ New Neon Sticky</span>
+        <div class="status-pills">
+          <span id="sync-status" class="sync-pill">LOCAL BACKUP MODE</span>
+          <span id="notes-counter" class="notes-count-pill">0 NOTES</span>
+        </div>
+      </div>
+      <form id="note-form" novalidate>
+        <div class="composer-row-2">
+          <input type="text" id="note-title" class="input-field" placeholder="Title (optional)..." maxlength="70" />
+          <select id="note-category" class="input-field note-category-select">
+            <option value="General">General</option>
+            <option value="Bike Listing">Bike Listing</option>
+            <option value="Parts & Mods">Parts &amp; Mods</option>
+            <option value="Ride Plan">Ride Plan</option>
+          </select>
+        </div>
+        <textarea id="note-body" class="input-field note-textarea" placeholder="Type your note here... (Ctrl + Enter to Add)" maxlength="700" required></textarea>
+        <div id="note-error" class="note-error">Type a note first before clicking Add.</div>
+        <div class="composer-footer">
+          <div class="glow-picker">
+            <label class="glow-swatch" style="--swatch-color: #4eff80; --swatch-glow: rgba(78, 255, 128, 0.55);"><input type="radio" name="stickyGlow" value="#43bc65" checked /><span class="swatch-pill"><span class="swatch-dot" style="background: #4eff80; color: #4eff80;"></span>Neon Green</span></label>
+            <label class="glow-swatch" style="--swatch-color: #ff6247; --swatch-glow: rgba(255, 98, 71, 0.55);"><input type="radio" name="stickyGlow" value="#c3503c" /><span class="swatch-pill"><span class="swatch-dot" style="background: #ff6247; color: #ff6247;"></span>Neon Coral</span></label>
+            <label class="glow-swatch" style="--swatch-color: #57e054; --swatch-glow: rgba(87, 224, 84, 0.5);"><input type="radio" name="stickyGlow" value="#378136" /><span class="swatch-pill"><span class="swatch-dot" style="background: #57e054; color: #57e054;"></span>Forest Glow</span></label>
+            <label class="glow-swatch" style="--swatch-color: #b2ccb6; --swatch-glow: rgba(178, 204, 182, 0.45);"><input type="radio" name="stickyGlow" value="#738576" /><span class="swatch-pill"><span class="swatch-dot" style="background: #b2ccb6; color: #b2ccb6;"></span>Sage Glow</span></label>
+          </div>
+          <button type="submit" id="add-note-btn" class="add-note-btn">Add</button>
+        </div>
+      </form>
+    </section>
+    <section id="notes-grid" class="notes-grid" aria-live="polite"></section>
+  </main>
+  <script>
+    (function () {
+      const USERS_KEY = "ma_customs_riders_v1", SESSION_KEY = "ma_customs_active_rider_v1", PREFIX = "ma_customs_neon_notes_";
+      const TILTS = ["-0.8deg", "0.7deg", "-0.5deg", "0.9deg", "0deg"];
+      const $ = (id) => document.getElementById(id);
+      let authMode = "login", currentUser = null, notes = [], seq = 1;
+      function esc(s) { const d = document.createElement("div"); d.textContent = String(s ?? ""); return d.innerHTML; }
+      function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+      function getUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch { return {}; } }
+      function saveUsers(u) { try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch {} }
+      function key() { return PREFIX + (currentUser || "guest"); }
+      function saveNotes() { try { localStorage.setItem(key(), JSON.stringify(notes)); } catch {} }
+      function loadNotes() { try { const r = JSON.parse(localStorage.getItem(key()) || "[]"); notes = Array.isArray(r) ? r : []; } catch { notes = []; } seq = notes.length + 1; render(); }
+      function updateUI() {
+        const logged = Boolean(currentUser);
+        $("current-rider-label").textContent = logged ? (getUsers()[currentUser]?.displayName || currentUser.toUpperCase()) : "GUEST (VIEW ONLY)";
+        $("open-signup-btn").style.display = logged ? "none" : "inline-block";
+        $("open-login-btn").style.display = logged ? "none" : "inline-block";
+        $("logout-btn").style.display = logged ? "inline-block" : "none";
+        $("add-note-btn").disabled = !logged;
+        $("add-note-btn").textContent = logged ? "Add" : "Owner Only";
+        $("note-title").disabled = !logged; $("note-category").disabled = !logged; $("note-body").disabled = !logged;
+        $("sync-status").textContent = logged ? "PERSONAL LOCAL VAULT" : "VIEW ONLY (GUEST)";
+      }
+      function render() {
+        $("notes-counter").textContent = notes.length + (notes.length === 1 ? " NOTE" : " NOTES");
+        if (!notes.length) {
+          $("notes-grid").innerHTML = `<div class="empty-state"><h3>No Neon Sticky Notes Yet</h3><p>${currentUser ? "Type a note above and click <strong>Add</strong>." : "Only the logged-in owner can add sticky notes. Click <strong>Log In</strong> or <strong>Sign Up</strong> above."}</p></div>`;
+          return;
+        }
+        $("notes-grid").innerHTML = notes.map((n) => `
+          <article class="sticky-note" data-glow="${esc(n.glow)}" style="transform:rotate(${esc(n.tilt)});">
+            <div>
+              <div class="sticky-header">
+                <div><span class="sticky-category-badge">${esc(n.category)}</span><h2 class="sticky-title">${esc(n.title || "Sticky Note")}</h2></div>
+                ${currentUser ? `<button type="button" class="delete-btn" data-id="${esc(n.id)}">&times;</button>` : ""}
+              </div>
+              <p class="sticky-body">${esc(n.body)}</p>
+            </div>
+            <div class="sticky-footer"><span>${esc(n.id)}</span><span>${esc(n.time)}</span></div>
+          </article>`).join("");
+      }
+      function setMode(m) {
+        authMode = m; $("auth-error").classList.remove("visible");
+        $("tab-login").classList.toggle("active", m === "login");
+        $("tab-signup").classList.toggle("active", m === "signup");
+        $("auth-submit-btn").textContent = m === "login" ? "Enter Garage" : "Create Rider Account";
+      }
+      function openAuth(m) { setMode(m); $("auth-username").value = ""; $("auth-pin").value = ""; $("auth-modal-backdrop").classList.add("open"); $("auth-username").focus(); }
+      $("open-login-btn").onclick = () => openAuth("login");
+      $("open-signup-btn").onclick = () => openAuth("signup");
+      $("close-auth-btn").onclick = () => $("auth-modal-backdrop").classList.remove("open");
+      $("tab-login").onclick = () => setMode("login");
+      $("tab-signup").onclick = () => setMode("signup");
+      $("logout-btn").onclick = () => { currentUser = null; localStorage.removeItem(SESSION_KEY); updateUI(); loadNotes(); };
+      $("auth-form").onsubmit = (e) => {
+        e.preventDefault();
+        const raw = $("auth-username").value.trim(), norm = raw.toLowerCase().replace(/[^a-z0-9_-]/g, ""), pin = $("auth-pin").value.trim();
+        if (norm.length < 2) { $("auth-error").textContent = "Enter at least 2 letters or numbers."; $("auth-error").classList.add("visible"); return; }
+        if (!/^\d{4}$/.test(pin)) { $("auth-error").textContent = "Enter a 4-digit numeric PIN."; $("auth-error").classList.add("visible"); return; }
+        const users = getUsers(), ph = hash(norm + ":" + pin);
+        if (authMode === "signup") {
+          if (users[norm]) { $("auth-error").textContent = "Username already exists."; $("auth-error").classList.add("visible"); return; }
+          users[norm] = { displayName: raw, pinHash: ph }; saveUsers(users);
+        } else if (!users[norm] || users[norm].pinHash !== ph) {
+          $("auth-error").textContent = "Invalid username or PIN."; $("auth-error").classList.add("visible"); return;
+        }
+        currentUser = norm; localStorage.setItem(SESSION_KEY, norm); $("auth-modal-backdrop").classList.remove("open"); updateUI(); loadNotes();
+      };
+      $("note-form").onsubmit = (e) => {
+        e.preventDefault();
+        if (!currentUser) return openAuth("login");
+        const body = $("note-body").value.trim();
+        if (!body) { $("note-error").classList.add("visible"); return; }
+        $("note-error").classList.remove("visible");
+        const d = new Date(), glow = document.querySelector('input[name="stickyGlow"]:checked')?.value || "#43bc65";
+        notes.unshift({ id: "NOTE-" + String(seq++).padStart(2, "0"), title: $("note-title").value.trim(), category: $("note-category").value, body, glow, tilt: TILTS[notes.length % TILTS.length], time: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") });
+        $("note-title").value = ""; $("note-body").value = ""; saveNotes(); render();
+      };
+      $("notes-grid").onclick = (e) => {
+        if (!currentUser) return;
+        const b = e.target.closest("[data-id]"); if (!b) return;
+        notes = notes.filter((n) => n.id !== b.dataset.id); saveNotes(); render();
+      };
+      const saved = localStorage.getItem(SESSION_KEY);
+      if (saved && getUsers()[saved]) currentUser = saved;
+      updateUI(); loadNotes();
+      const canvas = $("space-canvas"), ctx = canvas.getContext("2d"); let w = 0, h = 0, stars = [];
+      function init() { w = canvas.width = innerWidth; h = canvas.height = innerHeight; stars = Array.from({ length: 80 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.4, s: Math.random() * 0.25 + 0.05 })); }
+      function draw() { ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(78,255,128,0.65)"; stars.forEach((p) => { p.y -= p.s; if (p.y < -4) p.y = h + 4; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }); requestAnimationFrame(draw); }
+      addEventListener("resize", init); init(); draw();
+    })();
+  <\/script>
+</body>
+</html>
+  </script>
+
+  <script>
+    function loadPreview(file, name) {
+      const frame = document.getElementById('dockFrame');
+      frame.removeAttribute('srcdoc');
+      frame.src = file;
+      document.getElementById('dockTitle').textContent = 'Live Preview • ' + name;
+      const openFull = document.getElementById('dockOpenFull');
+      openFull.href = file;
+      openFull.onclick = null;
+      document.getElementById('previewDock').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function loadNotesPreview() {
+      const frame = document.getElementById('dockFrame');
+      const notesHtml = document.getElementById('notesAppSource').textContent.replace(/<\\\/script>/g, '</scr' + 'ipt>');
+      frame.removeAttribute('src');
+      frame.srcdoc = notesHtml;
+      document.getElementById('dockTitle').textContent = 'Live Preview • notes';
+      const openFull = document.getElementById('dockOpenFull');
+      openFull.href = '#notes';
+      openFull.onclick = (e) => { e.preventDefault(); openNotesFullPage(); };
+      document.getElementById('previewDock').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function openNotesFullPage() {
+      const notesHtml = document.getElementById('notesAppSource').textContent.replace(/<\\\/script>/g, '</scr' + 'ipt>');
+      const win = window.open('', '_blank');
+      if (win) { win.document.open(); win.document.write(notesHtml); win.document.close(); }
+    }
+
+    (() => {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1, time = 0;
+      const pointer = { x: -9999, y: -9999, active: false };
+      const ripples = [], floaters = [];
+      const SHAPE_COLORS = ['#ff1e56', '#7c3aed', '#0284c7', '#f59e0b', '#ec4899', '#10b981'];
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize); resize();
+      const total = Math.min(55, Math.max(28, Math.floor((w * h) / 22000)));
+      const types = ['orb', 'ring', 'star', 'hexagon', 'diamond'];
+      for (let i = 0; i < total; i++) {
+        floaters.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, r: 10 + Math.random() * 18, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.03, color: SHAPE_COLORS[i % SHAPE_COLORS.length], type: types[i % types.length] });
+      }
+      function setPointer(x, y) { pointer.x = x; pointer.y = y; pointer.active = true; }
+      function createShockwave(x, y) {
+        ripples.push({ x, y, r: 10, alpha: 1 });
+        for (const f of floaters) {
+          const dx = f.x - x, dy = f.y - y, dist = Math.hypot(dx, dy);
+          if (dist < 340 && dist > 0.1) { const blast = ((340 - dist) / 340) * 14; f.vx += (dx / dist) * blast; f.vy += (dy / dist) * blast; f.spin += (Math.random() - 0.5) * 0.12; }
+        }
+      }
+      window.addEventListener('pointermove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('pointerdown', (e) => { setPointer(e.clientX, e.clientY); createShockwave(e.clientX, e.clientY); }, { passive: true });
+      window.addEventListener('touchstart', (e) => { if (e.touches && e.touches[0]) { const t = e.touches[0]; setPointer(t.clientX, t.clientY); createShockwave(t.clientX, t.clientY); } }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (e.touches && e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+      window.addEventListener('pointerleave', () => { pointer.active = false; });
+      function drawStar(cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3; const step = Math.PI / spikes;
+        ctx.beginPath(); ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) { ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR); rot += step; ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR); rot += step; }
+        ctx.closePath();
+      }
+      function drawPolygon(cx, cy, sides, r) {
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) { const a = (i * 2 * Math.PI) / sides; const px = cx + r * Math.cos(a), py = cy + r * Math.sin(a); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+        ctx.closePath();
+      }
+      function loop() {
+        time += 0.015;
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, '#bae6fd'); grad.addColorStop(0.35, '#67e8f9'); grad.addColorStop(0.7, '#a5f3fc'); grad.addColorStop(1, '#fde68a');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i]; rp.r += 9; rp.alpha -= 0.02; if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+          ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${rp.alpha})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        }
+        for (const f of floaters) {
+          if (pointer.active) {
+            const dx = f.x - pointer.x, dy = f.y - pointer.y, dist = Math.hypot(dx, dy);
+            if (dist < 190 && dist > 0.1) { const force = ((190 - dist) / 190) * 1.1; f.vx += (dx / dist) * force; f.vy += (dy / dist) * force; }
+          }
+          f.vx *= 0.975; f.vy *= 0.975; f.spin *= 0.99;
+          if (Math.hypot(f.vx, f.vy) < 0.45) { f.vx += (Math.random() - 0.5) * 0.12; f.vy += (Math.random() - 0.5) * 0.12; }
+          f.x += f.vx; f.y += f.vy; f.angle += f.spin;
+          if (f.x < -40) f.x = w + 40; if (f.x > w + 40) f.x = -40; if (f.y < -40) f.y = h + 40; if (f.y > h + 40) f.y = -40;
+        }
+        for (const f of floaters) {
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.angle);
+          ctx.fillStyle = f.color; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.globalAlpha = 0.88;
+          if (f.type === 'orb') { ctx.beginPath(); ctx.arc(0, 0, f.r * 0.75, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          else if (f.type === 'ring') { ctx.lineWidth = 4; ctx.strokeStyle = f.color; ctx.beginPath(); ctx.arc(0, 0, f.r, 0, Math.PI * 2); ctx.stroke(); }
+          else if (f.type === 'star') { drawStar(0, 0, 5, f.r * 1.15, f.r * 0.5); ctx.fill(); ctx.stroke(); }
+          else if (f.type === 'hexagon') { drawPolygon(0, 0, 6, f.r); ctx.fill(); ctx.stroke(); }
+          else { drawPolygon(0, 0, 4, f.r * 1.1); ctx.fill(); ctx.stroke(); }
+          ctx.restore();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>
